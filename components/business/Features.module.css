@@ -1,0 +1,287 @@
+.section {
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.head {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.kicker {
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zd-purple);
+}
+
+.title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--zd-purple);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-radius: var(--zd-radius-panel);
+  background: var(--zd-lilac-soft);
+  overflow: hidden;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.tile h3 {
+  margin: 0.75rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.tile p {
+  max-width: 30rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--zd-muted-light);
+}
+
+.dark {
+  background: var(--zd-plum);
+  color: var(--zd-white);
+}
+.dark p {
+  color: var(--zd-muted-dark);
+}
+
+.lilac {
+  background: #e6dcfb;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--zd-white);
+  color: var(--zd-purple);
+  box-shadow: 0 1px 0 rgb(23 13 38 / 0.06);
+}
+
+.dark .icon {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--zd-gold);
+}
+
+.icon svg,
+.swapChip svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Customer list preview */
+.table {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: auto minmax(5rem, 1fr) minmax(4rem, 1.4fr) 4.5rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--zd-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--zd-lilac);
+  color: var(--zd-purple-deep);
+  font-size: 0.85rem;
+}
+
+.meter {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--zd-lilac-soft);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--zd-purple);
+}
+
+.last {
+  justify-self: end;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--zd-muted-light);
+}
+
+/* QR card */
+.qrCard {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: min(11rem, 100%);
+  margin: auto auto 0;
+  padding: 1rem 1rem 0.85rem;
+  border-radius: 1rem;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: rotate(3deg) translateY(0.5rem);
+  box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.6);
+}
+
+.qr {
+  width: 100%;
+  height: auto;
+  color: var(--zd-ink);
+}
+
+/* Swap preview */
+.swap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.mini {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 1.6 / 1;
+  max-width: 13rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--zd-white);
+  box-shadow: 0 18px 30px -18px rgb(23 13 38 / 0.7);
+}
+
+.miniPurple {
+  background: var(--zd-purple);
+  transform: rotate(-4deg);
+}
+
+.miniPlum {
+  background: var(--zd-plum);
+  transform: rotate(3deg);
+}
+
+.swapChip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--zd-gold);
+  color: var(--zd-ink);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .wide {
+    grid-column: auto;
+  }
+  .tr {
+    grid-template-columns: auto 1fr auto;
+  }
+  .meter {
+    display: none;
+  }
+}
+
+/* Example reward chips */
+.chips {
+  display: grid;
+  gap: 0.5rem;
+  margin: auto 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+}
+
+.chips li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--zd-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.chips li:first-child {
+  background: var(--zd-purple);
+  color: var(--zd-white);
+}
+
+.chips span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}

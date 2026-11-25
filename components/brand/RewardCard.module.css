@@ -1,0 +1,80 @@
+/* The card scales with its width: every size inside uses cqw (container width units). */
+.card {
+  container-type: inline-size;
+}
+
+.face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+  border-radius: var(--zd-radius-card);
+  padding: 9cqw 8cqw;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.18) inset,
+    0 18px 30px -12px rgb(0 0 0 / 0.55);
+}
+
+.label {
+  font-size: 4.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: 3cqw;
+  max-width: 78%;
+  font-size: 9cqw;
+  white-space: pre-line; /* lets a name carry its own line break, e.g. "The\nCorner Café" */
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.brand {
+  margin-top: auto;
+  font-size: 5cqw;
+  font-weight: 600;
+}
+
+.code {
+  position: absolute;
+  right: 8cqw;
+  bottom: 9cqw;
+  font-size: 4.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.glyph {
+  position: absolute;
+  top: 8cqw;
+  right: 8cqw;
+  width: 11cqw;
+  height: 11cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Tones: each fictional programme keeps its own identity within the purple family. */
+.violet {
+  background: #7a4be6;
+  color: #f7f5fa;
+}
+.lilac {
+  background: #c3acf5;
+  color: #1d1230;
+}
+.plum {
+  background: #3d215f;
+  color: #f1eafc;
+}
+.night {
+  background: #241634;
+  color: #f1eafc;
+}

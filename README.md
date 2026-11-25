@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zdrawer website
 
-## Getting Started
+The public Zdrawer website, built step by step by Phiwe and Claude (started 19 Nov 2026).
+**Target design:** `../Visuals/Shared by Phiwe/2026-11-19 Website concept - people and business pages.webp`
+(the mockups `01-public-home.png` and `03-small-business-concept.png` in `../Visuals/Design Mockups/2026-11-05 Purple Black/`).
+All businesses, cards and people are fictional. Business pages and swaps are labelled **Concept** / **Future concept**.
 
-First, run the development server:
-
-```bash
+## Run it
+```powershell
+cd "D:\Phiwe\Projects and Ventures\SMME AI Systems\Zdrawer\website"
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Then open http://localhost:3000. In the Claude app, the preview is named `zdrawer-website` and runs on port 8800.
+
+## How the pieces connect
+
+```
+Browser  ──asks for "/"──▶  Next.js server (npm run dev)
+                               │
+                               ├─ app/layout.tsx     wraps EVERY page: font, <html>, global CSS
+                               │     └─ app/globals.css   design tokens (colours, sizes) + base rules
+                               │
+                               ├─ app/page.tsx        route "/"         → "for people" page
+                               └─ app/business/page.tsx (next)  route "/business" → "for businesses" page
+                                        │
+                                        ▼  pages are made of sections, sections of building blocks
+                               components/SiteNav.tsx               nav (both pages)
+                               components/people/Hero.tsx           a page section
+                               components/brand/Drawer.tsx          building block (reused)
+                               components/brand/RewardCard.tsx      building block (reused)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Route = a folder in `app/`.** `app/page.tsx` is `/`. A file at `app/business/page.tsx` becomes `/business`. No router setup is needed.
+- **Component = a function that returns markup.** You build `RewardCard` once and use it everywhere with different props (`name`, `tone`, `icon`).
+- **CSS Module = a `.module.css` file next to its component.** Class names stay private to that component, so styles can't leak between sections.
+- **Design tokens = the variables in `globals.css`** (`--zd-purple`, `--zd-yellow`…). Components only use tokens, so a brand change happens in one place.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Later layers (not built yet): the wallet app (`../App/`, the v1 card scanner), Supabase (database and login) and Vercel (hosting). They will connect here through links and forms such as "Talk to us".
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Versions
+| Version | Date | What | Git |
+|---|---|---|---|
+| **v1** | 25 Nov 2026 | `/business` merchant landing page (live programme preview, features grid, how it works, Talk to us + footer) in the approved purple/white/gold direction, plus the step-1 people hero | Local commit tagged `v1`. Not pushed or deployed |
 
-## Learn More
+To go back to this version later: `git checkout v1` (and `git checkout master` to return).
 
-To learn more about Next.js, take a look at the following resources:
+## Build steps
+Reordered 19 Nov after Phiwe set the scope: **everything is digital (digital cards), and phase 1 is for small businesses to run a rewards programme and keep track of customer information.** So the business page comes first.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Step | What | State |
+|---|---|---|
+| 1 | Project set-up, tokens, nav, RewardCard, Drawer, people hero | Done 19 Nov |
+| 2 | `/business` hero: "A rewards programme for your business." + "Talk to us" | Done 25 Nov (approved purple/white/gold direction) |
+| 3 | `/business` programme set-up (name, reward type, issue rules) | Done 25 Nov as the hero's live preview (`components/business/ProgrammePreview.tsx`) |
+| 4 | `/business` features grid + How it works + "Talk to us" footer | Done 25 Nov. Contact and social links are placeholders `[TO CONFIRM]` |
+| 5 | People page: the rest of the sections, with wording for digital cards (reuse `SiteFooter`) | Next. Wording to confirm with Phiwe |
+| 6 | Polish: phone layout, images, accessibility check | |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After the website: the **merchant portal** (the real phase 1 product). A business creates its programme, adds customers (consented fields only, POPIA), issues digital cards and records points. It runs on Supabase.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Images: the people photos in the concept are generated. They are placeholders until real or licensed photos replace them.

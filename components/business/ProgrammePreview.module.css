@@ -1,0 +1,405 @@
+/* Card floats above the setup panel and overlaps its top edge, like a card lifted out of the drawer. */
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  width: 82%;
+  margin-inline: auto;
+  margin-bottom: -3.25rem;
+  animation: rise 700ms var(--zd-ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- the customer's card ---------- */
+.card {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.6 / 1;
+  border-radius: 1.15rem;
+  padding: 6.5cqw 7cqw 6cqw;
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-3deg);
+  transition:
+    background-color 320ms var(--zd-ease-out),
+    color 320ms var(--zd-ease-out),
+    box-shadow 320ms var(--zd-ease-out);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.3) inset,
+    0 30px 50px -24px rgb(0 0 0 / 0.7),
+    0 10px 20px -12px rgb(0 0 0 / 0.4);
+}
+
+/* Faceted diagonal (Tactile Trust) */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 0.1);
+  clip-path: polygon(100% 28%, 100% 100%, 38% 100%);
+  pointer-events: none;
+}
+
+/* Pearlescent highlight: a soft, light-catching band, used only on the product card. */
+.sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(255 236 214 / 0.22) 45%,
+    rgb(214 226 255 / 0.2) 50%,
+    rgb(236 214 255 / 0.18) 55%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: sheen 9s var(--zd-ease-in-out) infinite;
+}
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-30%);
+  }
+  80%,
+  100% {
+    transform: translateX(30%);
+  }
+}
+
+.purple {
+  background-color: var(--zd-purple);
+  color: var(--zd-white);
+}
+.gold {
+  background-color: var(--zd-gold);
+  color: var(--zd-ink);
+}
+.white {
+  background-color: var(--zd-white);
+  color: var(--zd-purple);
+}
+.white::before {
+  background: var(--zd-lilac-soft);
+}
+
+.cardTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 3.9cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: var(--zd-gold);
+  color: var(--zd-ink);
+  font-size: 5.4cqw;
+  font-weight: 800;
+}
+.gold .mark {
+  background: var(--zd-ink);
+  color: var(--zd-gold);
+}
+
+.name {
+  position: relative;
+  margin-top: 3cqw;
+  font-size: 10.5cqw;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.reward {
+  position: relative;
+  margin-top: 1.6cqw;
+  font-size: 4.8cqw;
+  font-weight: 600;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.stamps {
+  position: relative;
+  display: flex;
+  gap: 2.2cqw;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stamp {
+  width: 7.4cqw;
+  height: 7.4cqw;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.45cqw currentColor;
+  opacity: 0.55;
+  transition:
+    background-color 200ms var(--zd-ease-out),
+    opacity 200ms var(--zd-ease-out);
+}
+
+.filled {
+  background-color: currentColor;
+  opacity: 1;
+}
+
+.pop {
+  animation: pop 320ms var(--zd-ease-out);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.ready .stamp {
+  background-color: currentColor;
+  opacity: 1;
+}
+
+.brand {
+  position: absolute;
+  right: 7cqw;
+  bottom: 6cqw;
+  font-size: 4.4cqw;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* Floating label beside the card (Iridescent Rewards) */
+.toast {
+  position: absolute;
+  right: -6%;
+  top: -1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(252 255 255 / 0.94);
+  color: var(--zd-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.6);
+  transform: rotate(2deg);
+  transition:
+    background-color 240ms var(--zd-ease-out),
+    transform 240ms var(--zd-ease-out);
+}
+
+.toastOn {
+  background: var(--zd-gold);
+  transform: rotate(2deg) scale(1.04);
+}
+
+.toastDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--zd-purple);
+}
+
+/* ---------- the merchant's panel ---------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding: 4.5rem 1.5rem 1.5rem;
+  border-radius: var(--zd-radius-panel);
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.8);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panelTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field > span,
+.field legend {
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--zd-muted-light);
+}
+
+.field legend {
+  margin-bottom: 0.4rem;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: var(--zd-min-target);
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--zd-line-light);
+  border-radius: 0.7rem;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming into the field */
+  font-weight: 600;
+  transition: border-color 160ms ease;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--zd-lilac);
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  border-color: var(--zd-purple);
+  box-shadow: 0 0 0 3px rgb(114 60 214 / 0.2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.8rem;
+  background: var(--zd-lilac-soft);
+}
+
+.segment button {
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--zd-muted-light);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--zd-ease-out),
+    color 180ms ease,
+    transform 160ms var(--zd-ease-out);
+}
+
+.segment button:active {
+  transform: scale(0.95);
+}
+
+.segment .on {
+  background: var(--zd-white);
+  color: var(--zd-purple);
+  box-shadow: 0 2px 6px -2px rgb(46 24 80 / 0.3);
+}
+
+.swatches {
+  display: flex;
+  gap: 0.5rem;
+  min-height: 3rem;
+  align-items: center;
+}
+
+.swatch {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgb(23 13 38 / 0.15);
+  transition: transform 160ms var(--zd-ease-out), box-shadow 160ms ease;
+}
+.swatch:active {
+  transform: scale(0.9);
+}
+.sw_purple {
+  background: var(--zd-purple);
+}
+.sw_gold {
+  background: var(--zd-gold);
+}
+.sw_white {
+  background: var(--zd-white);
+}
+.swOn {
+  box-shadow:
+    0 0 0 2px var(--zd-white),
+    0 0 0 4px var(--zd-purple);
+}
+
+.visit {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 420px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .toast {
+    right: -2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen {
+    animation: none;
+  }
+}

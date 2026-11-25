@@ -1,0 +1,212 @@
+.section {
+  scroll-margin-top: 1rem;
+  background: var(--zd-plum);
+  color: var(--zd-white);
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.head {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.kicker {
+  margin-bottom: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zd-gold);
+}
+
+.title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.title span {
+  color: var(--zd-purple-text);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.step h3 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.step p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--zd-muted-dark);
+  max-width: 22rem;
+}
+
+.num {
+  display: block;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--zd-line-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--zd-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Each step's picture sits on the same-height stage so the row lines up. */
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 15rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--zd-radius-panel);
+  background: var(--zd-aubergine);
+  overflow: hidden;
+}
+
+/* 01: setup form */
+.form {
+  display: grid;
+  gap: 0.35rem;
+  width: 78%;
+  padding: 1.1rem;
+  border-radius: 1rem;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.8);
+}
+
+.formLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--zd-muted-light);
+}
+
+.formInput {
+  margin-bottom: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--zd-line-light);
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.formInput i {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--zd-muted-light);
+}
+
+/* 02: counter stand */
+.stand {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 9.5rem;
+  padding: 0.9rem 0.9rem 1rem;
+  border-radius: 1rem 1rem 0.4rem 0.4rem;
+  background: var(--zd-gold);
+  color: var(--zd-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.8);
+  transform: perspective(600px) rotateX(6deg);
+}
+
+.stand b {
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 0.9rem;
+}
+
+.qr {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+}
+
+/* 03: stamp card */
+.stampCard {
+  display: grid;
+  gap: 0.35rem;
+  width: 78%;
+  aspect-ratio: 1.6 / 1;
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--zd-purple);
+  transform: rotate(-3deg);
+  box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.8);
+}
+
+.scName {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.scCount {
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.scDots {
+  display: flex;
+  gap: 0.35rem;
+  align-self: end;
+}
+
+.scDots i {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--zd-white);
+  opacity: 0.6;
+}
+
+.scDots .on {
+  background: var(--zd-white);
+  opacity: 1;
+}
+
+.plus {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--zd-gold);
+  color: var(--zd-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .visual {
+    height: 13rem;
+  }
+  .step p {
+    max-width: 34rem;
+  }
+}

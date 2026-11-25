@@ -1,0 +1,60 @@
+/* Layers, back to front: back wall → cards → front panel (with its lighter top edge).
+   Sizes are % of the drawer so it scales with its width. */
+.drawer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+}
+
+/* The inside of the drawer seen through the opening: a dark back wall framed by purple side walls. */
+.back {
+  position: absolute;
+  left: 0.5%;
+  right: 0.5%;
+  top: 30%;
+  bottom: 40%;
+  background: #6236cc;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.back::after {
+  content: "";
+  position: absolute;
+  inset: 0 5% 0 5%;
+  background: linear-gradient(#150c22, #2b1748);
+}
+
+.contents {
+  position: absolute;
+  inset: 0 0 18% 0;
+}
+
+/* Not used at the moment; kept so the markup stays stable if we add an inner lip later. */
+.rim {
+  display: none;
+}
+
+.front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(#9a72f4 0 9%, #7c47ea 9% 100%);
+  box-shadow:
+    inset 0 -8px 0 rgb(0 0 0 / 0.14),
+    0 34px 44px -22px rgb(0 0 0 / 0.75);
+  display: grid;
+  place-items: center;
+}
+
+.handle {
+  width: 29%;
+  height: 8%;
+  min-height: 8px;
+  border-radius: 4px;
+  background: var(--zd-yellow);
+  box-shadow: 0 3px 0 var(--zd-gold-deep);
+  transform: translateY(15%);
+}
