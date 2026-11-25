@@ -1,0 +1,43 @@
+# Zdrawer website changelog
+
+A concept website: every shop, card, person and amount on it is fictional. The photos are generated placeholders until the founder supplies real ones. Design notes for each version are in the Zdrawer project folder under `Visuals/Design Sessions/`.
+
+## v11 (0.11.0), 25 Nov 2026
+- First push to GitHub (private repo `phiwe1210/zdrawer-website`).
+- Adds this changelog. Package version set to 0.11.0.
+
+## v10, 25 Nov 2026
+- For people: Phiwe's full-resolution photos in the value row and the café band.
+
+## v9, 25 Nov 2026
+- For people: "Your number. Nothing else." on Phiwe's plum banner photo.
+- New lilac "Your next visit counts." banner. Fixed the width of stacked banner photos.
+
+## v8, 25 Nov 2026
+- For people hero uses Phiwe's cards-and-hand art as a full-width background.
+
+## v7, 25 Nov 2026
+- For people: value row from Phiwe's mock-up (gold underline), the "Your local, rewarded." café band, and "Your number" restyled.
+
+## v6, 25 Nov 2026
+- For people hero gets live 3D shop cards (`ShopCard`). Home: What is Zdrawer? moves above How it works.
+
+## v5, 25 Nov 2026
+- For people value section is split into a photo row with circular cut-outs and a purple "All your rewards in one place" band.
+- New `TiltCard`: cards tilt in 3D towards the cursor.
+
+## v4, 25 Nov 2026
+- The 3D drawer hero moves to Home, with a new What is Zdrawer? section. For people gets the Iridescent hero and a value section.
+
+## v3, 25 Nov 2026
+- New Home page. Nav becomes Home · For people · For businesses.
+- For businesses gets a serve-a-customer scroll section, the For people sections are rebuilt, and the footer is tightened.
+
+## v2, 25 Nov 2026
+- Web Slice 01:
+  - For people: a Three.js drawer hero and the scroll-driven How it works card story.
+  - For businesses: a full-width photo hero and the four-programme setup preview.
+  - Black nav bar.
+
+## v1, 25 Nov 2026
+- `/business` landing page in the approved purple, white and gold direction.
