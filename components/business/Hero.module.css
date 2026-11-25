@@ -4,7 +4,8 @@
   overflow: hidden;
   display: grid;
   align-items: center;
-  min-height: min(48rem, calc(100svh - 4.25rem));
+  /* same 2:1 shape as the photo, so the whole picture shows */
+  min-height: clamp(34rem, 50vw, 60rem);
   background: #1a0d2c;
   color: var(--zd-white);
   isolation: isolate;
@@ -12,13 +13,13 @@
 
 .photo {
   position: absolute;
-  inset: 0 0 0 38%;
+  inset: 0;
   z-index: -2;
 }
 
 .photo img {
   object-fit: cover;
-  object-position: 50% 28%;
+  object-position: 70% 50%;
 }
 
 /* Dark plum fade from the left so white text always reads (≥ 4.5:1) */
@@ -28,8 +29,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #1a0d2c 0%, #1a0d2c 36%, rgb(26 13 44 / 0.82) 46%, rgb(26 13 44 / 0.25) 64%, transparent 80%),
-    linear-gradient(0deg, rgb(26 13 44 / 0.45), transparent 30%);
+    linear-gradient(90deg, rgb(26 13 44 / 0.92) 0%, rgb(26 13 44 / 0.78) 30%, rgb(26 13 44 / 0.3) 52%, transparent 66%),
+    linear-gradient(0deg, rgb(26 13 44 / 0.35), transparent 25%);
 }
 
 .inner {
@@ -109,16 +110,16 @@
   }
   .photo {
     inset: 0 0 auto 0;
-    height: 24rem;
+    height: 22rem;
   }
   .photo img {
-    object-position: 50% 22%;
+    object-position: 74% 40%;
   }
   .hero::before {
-    background: linear-gradient(0deg, #1a0d2c 0%, #1a0d2c calc(100% - 19.5rem), rgb(26 13 44 / 0.15) calc(100% - 9rem), transparent 100%);
+    background: linear-gradient(0deg, #1a0d2c 0%, #1a0d2c calc(100% - 17.5rem), rgb(26 13 44 / 0.15) calc(100% - 9rem), transparent 100%);
   }
   .inner {
-    padding-top: 19rem;
+    padding-top: 17rem;
     padding-bottom: 2.75rem;
   }
   .saved {

@@ -4,13 +4,12 @@ import owner from "@/public/photos/owner-hero.jpg";
 import styles from "./Hero.module.css";
 
 // /business section 1: full-bleed photo hero with the copy over a dark plum fade (Phiwe's reference, 25 Nov).
-// [PLACEHOLDER] The photo is a small crop from the approved board. Swap in Phiwe's wide reference photo,
-// or the founder's real shop photography, at public/photos/owner-hero.jpg (landscape, about 1800 px wide).
+// Photo: Phiwe's wide reference (25 Nov), a generated placeholder until the founder supplies real shop photography.
 export default function BusinessHero() {
   return (
     <section className={styles.hero}>
       <div className={styles.photo}>
-        <Image src={owner} alt="A smiling café owner serving at his counter" priority fill sizes="(max-width: 900px) 100vw, 60vw" />
+        <Image src={owner} alt="A smiling café owner offering a cup of coffee across his counter" priority fill sizes="100vw" />
       </div>
 
       <div className={`container ${styles.inner}`}>
