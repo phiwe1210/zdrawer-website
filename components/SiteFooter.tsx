@@ -37,60 +37,46 @@ const socials = [
 ];
 
 export default function SiteFooter({ audience = "business" }: { audience?: "business" | "people" }) {
-  const year = 2026;
   return (
     <footer className={styles.footer}>
-      <section id="talk" className={`container ${styles.cta}`} aria-labelledby="talk-title">
-        <h2 id="talk-title" className={styles.ctaTitle}>
-          Talk to <span>us.</span>
-        </h2>
-        <p className={styles.ctaText}>
-          {audience === "people"
-            ? "Want Zdrawer at a shop you love, or have thoughts on what we're building? We'd like to hear from you."
-            : "Run a café, salon, spaza or bakery? We're looking for our first local businesses to shape Zdrawer with us."}
-        </p>
-        <a href={CONTACT} className="btn btnGold">
-          Talk to us <Arrow />
-        </a>
-      </section>
+      <div className="container">
+        <section id="talk" className={styles.cta} aria-labelledby="talk-title">
+          <h2 id="talk-title" className={styles.ctaTitle}>
+            <span className={styles.light}>Talk to</span> us.
+          </h2>
+          <p className={styles.ctaText}>
+            {audience === "people"
+              ? "Want Zdrawer at a shop you love? Tell us, or tell them."
+              : "Looking for our first local shops to build Zdrawer with."}
+          </p>
+          <a href={CONTACT} className="btn btnGold">
+            Talk to us <Arrow />
+          </a>
+        </section>
 
-      <div className={`container ${styles.bottom}`}>
-        <div className={styles.brandCol}>
+        <div className={styles.bottom}>
           <Link href="/" className={styles.logo} aria-label="Zdrawer home">
             <span>Z</span>drawer
           </Link>
-          <p>Digital rewards cards for South Africa&rsquo;s small businesses.</p>
-        </div>
-
-        <nav className={styles.links} aria-label="Footer">
-          <div>
-            <h3>Zdrawer</h3>
+          <nav className={styles.links} aria-label="Footer">
+            <Link href="/">Home</Link>
+            <Link href="/people">For people</Link>
             <Link href="/business">For businesses</Link>
-            <Link href="/">For people</Link>
-            <Link href="/business#how-it-works">How it works</Link>
-          </div>
-          <div>
-            <h3>Company</h3>
-            <a href="#talk">Talk to us</a>
             <span className={styles.soon}>Privacy (coming soon)</span>
-          </div>
-        </nav>
-
-        <ul className={styles.socials}>
-          {socials.map((s) => (
-            <li key={s.label}>
-              <a href="#" aria-label={s.label}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  {s.icon}
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <p className={styles.legal}>
-          © {year} Zdrawer. Concept website: all businesses, cards and people shown are fictional.
-        </p>
+          </nav>
+          <ul className={styles.socials}>
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a href="#" aria-label={s.label}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    {s.icon}
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className={styles.legal}>© 2026 Zdrawer · Concept website: all shops, cards and people shown are fictional.</p>
       </div>
     </footer>
   );

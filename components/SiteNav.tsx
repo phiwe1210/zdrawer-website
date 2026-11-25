@@ -1,11 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import styles from "./SiteNav.module.css";
 
-// Top navigation shared by both pages: a solid black bar that stays at the top (Phiwe's reference, 25 Nov). `showConcept` adds the small "Concept" pill used on the business page.
+// Top navigation: a solid black bar (Phiwe's reference, 25 Nov). Home · For people · For businesses.
+// "How it works" lives on Home, so it is not a separate link.
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/people", label: "For people" },
+  { href: "/business", label: "For businesses" },
+];
+
 export default function SiteNav({ showConcept = false }: { showConcept?: boolean }) {
+  const path = usePathname();
   const [floating, setFloating] = useState(false);
 
   useEffect(() => {
@@ -26,11 +35,11 @@ export default function SiteNav({ showConcept = false }: { showConcept?: boolean
           </Link>
           <span className={styles.divider} aria-hidden="true" />
           <nav className={styles.links} aria-label="Main">
-            <Link href="/">For people</Link>
-            <Link href="/business">For businesses</Link>
-            <Link href="/#how-it-works" className={styles.how}>
-              How it works
-            </Link>
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>
+                {l.label}
+              </Link>
+            ))}
           </nav>
           {showConcept && <span className={styles.concept}>Concept</span>}
         </div>

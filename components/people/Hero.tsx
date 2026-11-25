@@ -19,7 +19,7 @@ export default function Hero() {
             rands. They never expire.
           </p>
           <div className={styles.actions}>
-            <Link href="#how-it-works" className="btn btnGold">
+            <Link href="/#how-it-works" className="btn btnGold">
               See how it works <Arrow />
             </Link>
             <Link href="/business" className={`btn btnGhost ${styles.ghost}`}>

@@ -1,0 +1,338 @@
+/* Same pinned pattern as the approved How it works: tall section, sticky panel, scroll drives the screens. */
+.section {
+  position: relative;
+  height: 420vh;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.h2 {
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--zd-purple);
+}
+
+.light {
+  font-weight: 300;
+  color: var(--zd-ink);
+}
+
+.steps {
+  display: grid;
+  gap: clamp(0.5rem, 2vh, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--zd-line-light);
+  opacity: 0.38;
+  transition:
+    opacity 300ms var(--zd-ease-out),
+    border-color 300ms ease;
+}
+
+.steps li.active {
+  opacity: 1;
+  border-left-color: var(--zd-purple);
+}
+
+.steps h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.steps p {
+  max-width: 28rem;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--zd-muted-light);
+}
+
+.yours {
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--zd-purple);
+}
+
+/* The merchant's phone: Serve screens are plain white with big buttons (brief) */
+.device {
+  justify-self: center;
+  width: min(20rem, 100%);
+  border-radius: 2.2rem;
+  padding: 0.55rem;
+  background: #121214;
+  box-shadow:
+    0 50px 80px -40px rgb(21 11 34 / 0.6),
+    0 20px 30px -20px rgb(21 11 34 / 0.4);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.1rem 0.7rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--zd-white);
+  border-bottom: 1px solid var(--zd-line-light);
+  font-size: 0.85rem;
+}
+
+.bar span {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--zd-lilac-soft);
+  color: var(--zd-purple-deep);
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.screens {
+  position: relative;
+  height: min(30rem, 58vh);
+  border-radius: 0 0 1.75rem 1.75rem;
+  background: var(--zd-white);
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.25rem 1.1rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  will-change: transform, opacity;
+}
+
+.big {
+  display: grid;
+  place-items: center;
+  min-height: 3.5rem;
+  margin-top: auto;
+  border-radius: 999px;
+  background: var(--zd-purple);
+  color: var(--zd-white);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.screen > .big:first-child {
+  margin-top: 0;
+}
+
+.or,
+.note {
+  text-align: center;
+  color: var(--zd-muted-light);
+  font-weight: 600;
+}
+
+.note {
+  margin-top: auto;
+  color: var(--zd-purple);
+}
+
+.input {
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--zd-line-light);
+  border-radius: 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.readback {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: var(--zd-lilac-soft);
+  font-weight: 800;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.pair i {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--zd-line-light);
+  background: var(--zd-white);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.pair .on {
+  background: var(--zd-ink);
+  color: var(--zd-white);
+  box-shadow: none;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--zd-muted-light);
+}
+
+.script {
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: var(--zd-lilac-soft);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+
+.tick i {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.4rem;
+  background: var(--zd-purple);
+  color: var(--zd-white);
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+.off {
+  color: var(--zd-muted-light);
+}
+
+.off i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--zd-line-light);
+}
+
+.member {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: var(--zd-lilac-soft);
+  color: var(--zd-muted-light);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.member b {
+  display: block;
+  color: var(--zd-ink);
+  font-size: 0.95rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0.2rem;
+  font-weight: 600;
+}
+
+.row b {
+  font-weight: 800;
+}
+
+.minus {
+  color: var(--zd-purple);
+}
+
+.charge {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: #121214;
+  color: var(--zd-white);
+  font-weight: 700;
+}
+
+.charge b {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.result {
+  margin-top: 1rem;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--zd-purple);
+}
+
+@media (max-width: 900px) {
+  .section {
+    height: 460vh;
+  }
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .device {
+    order: -1;
+    width: min(16rem, 74%);
+  }
+  .screens {
+    height: min(24rem, 46svh);
+  }
+  .screen {
+    gap: 0.5rem;
+    padding: 0.9rem;
+    font-size: 0.82rem;
+  }
+  .big {
+    min-height: 3rem;
+  }
+  .h2,
+  .yours {
+    display: none;
+  }
+  .steps li {
+    display: none;
+    border-left: 0;
+    padding-left: 0;
+  }
+  .steps li.active {
+    display: block;
+  }
+  .result {
+    font-size: 2rem;
+  }
+}

@@ -1,22 +1,21 @@
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import Hero from "@/components/people/Hero";
+import HomeHero from "@/components/home/HomeHero";
+import Difference from "@/components/home/Difference";
+import SwapHands from "@/components/home/SwapHands";
 import CardScroller from "@/components/people/CardScroller";
-import { Deal, FutureSwap, JoinShowSave, PhotoBand } from "@/components/people/Sections";
 
-// Route "/": the "for people" page. Hero with the 3D drawer → how it works, told by one card as you
-// scroll → the card in a phone's browser → neighbourhood photo → the deal → future swaps.
-export default function PeoplePage() {
+// Route "/": Home. What Zdrawer is → how it works (the approved scroll card story) → what makes it
+// different → the future swap concept.
+export default function HomePage() {
   return (
     <>
       <SiteNav />
       <main>
-        <Hero />
+        <HomeHero />
         <CardScroller />
-        <JoinShowSave />
-        <PhotoBand />
-        <Deal />
-        <FutureSwap />
+        <Difference />
+        <SwapHands />
       </main>
       <SiteFooter audience="people" />
     </>

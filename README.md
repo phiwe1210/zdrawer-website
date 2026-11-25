@@ -10,7 +10,7 @@ All businesses, cards and people are fictional. Business pages and swaps are lab
 cd "D:\Phiwe\Projects and Ventures\SMME AI Systems\Zdrawer\website"
 npm run dev
 ```
-Then open http://localhost:3000. In the Claude app, the preview is named `zdrawer-website` and runs on port 8800.
+Then open http://localhost:3000 (Home), /people and /business. In the Claude app, the preview is named `zdrawer-website` and runs on port 8800.
 
 ## How the pieces connect
 
@@ -43,6 +43,7 @@ Later layers (not built yet): the wallet app (`../App/`, the v1 card scanner), S
 | **v1** | 25 Nov 2026 | `/business` merchant landing page (live programme preview, features grid, how it works, Talk to us + footer) in the approved purple/white/gold direction, plus the step-1 people hero | Local commit tagged `v1`. Not pushed or deployed |
 
 | **v2** | 25 Nov 2026 | Web Slice 01: For people (Three.js drawer hero, scroll-driven card story) + For businesses (full-bleed hero, four-programme preview), shared `ZdCard`, black nav. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v01/NOTES.md` | Local commit tagged `v2`. Not pushed or deployed |
+| **v3** | 25 Nov 2026 | Home page added (`/`), For people moved to `/people`, nav Home / For people / For businesses, business serve-a-customer scroll, rebuilt people sections, compact footer. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v02/NOTES.md` | Local commit tagged `v3` |
 
 To go back to a version later: `git checkout v1` or `git checkout v2` (and `git checkout master` to return).
 
