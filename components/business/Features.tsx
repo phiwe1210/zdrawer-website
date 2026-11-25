@@ -1,9 +1,7 @@
 import SampleQr from "@/components/brand/SampleQr";
 import styles from "./Features.module.css";
 
-// /business section 2: what a merchant gets. Two wide tiles carry a small product view each;
-// two narrow tiles stay text-only so the grid has rhythm instead of four identical boxes.
-// Customer names are fictional.
+// /business section 3: what running Zdrawer looks like day to day. Customer names are fictional.
 
 const regulars = [
   { name: "Thandi M.", visits: 7, last: "Today" },
@@ -15,18 +13,18 @@ export default function Features() {
   return (
     <section className={styles.section} aria-labelledby="features-title">
       <div className="container">
-        <header className={styles.head}>
-          <p className={styles.kicker}>What you get</p>
-          <h2 id="features-title" className={styles.title}>
-            Everything a small shop needs to keep regulars <span>coming back.</span>
-          </h2>
-        </header>
+        <h2 id="features-title" className={styles.title}>
+          Built for a busy counter, <span>not a head office.</span>
+        </h2>
 
         <div className={styles.grid}>
           <article className={`${styles.tile} ${styles.wide}`}>
             <Icon name="people" />
-            <h3>Know your regulars</h3>
-            <p>See who visits, how often and when they were last in. Only the details customers agree to share.</p>
+            <h3>Your customers are yours</h3>
+            <p>
+              See who came back and when. You keep only a phone number and visits, with the customer&rsquo;s
+              agreement, and you can download your list any time.
+            </p>
             <div className={styles.table} aria-label="Example customer list">
               {regulars.map((r) => (
                 <div key={r.name} className={styles.tr}>
@@ -34,7 +32,7 @@ export default function Features() {
                     {r.name.charAt(0)}
                   </span>
                   <span className={styles.who}>{r.name}</span>
-                  <span className={styles.meter} aria-label={`${r.visits} of 8 visits`}>
+                  <span className={styles.meter} aria-label={`${r.visits} visits this month`}>
                     <span style={{ width: `${(r.visits / 8) * 100}%` }} />
                   </span>
                   <span className={styles.last}>{r.last}</span>
@@ -44,51 +42,48 @@ export default function Features() {
           </article>
 
           <article className={styles.tile}>
-            <Icon name="sliders" />
-            <h3>Your programme, your rules</h3>
-            <p>Name it, choose the reward and decide how many visits earn it. Change it whenever you like.</p>
-            <ul className={styles.chips} aria-label="Example rewards">
-              <li>
-                Free coffee <span>8 visits</span>
-              </li>
-              <li>
-                10% off <span>6 visits</span>
-              </li>
-              <li>
-                Free haircut <span>10 visits</span>
-              </li>
-            </ul>
+            <Icon name="serve" />
+            <h3>Serve a customer in seconds</h3>
+            <p>Scan their card or type their number. We read it back so the right person gets the reward.</p>
+            <div className={styles.readback} aria-label="Example: number read back">
+              <span>082 555 0123, correct?</span>
+              <span className={styles.yes}>Yes</span>
+            </div>
           </article>
 
           <article className={`${styles.tile} ${styles.dark}`}>
             <Icon name="phone" />
             <h3>Digital cards, no app</h3>
-            <p>Customers join with their phone number and show a QR code when they pay. Nothing to download.</p>
+            <p>Customers scan the QR on your counter and join with their number. Their card lives in their phone&rsquo;s browser.</p>
             <div className={styles.qrCard}>
               <SampleQr className={styles.qr} />
-              <span>Show this when you pay</span>
+              <span>Demo QR · Scan to join</span>
             </div>
           </article>
 
           <article className={`${styles.tile} ${styles.wide} ${styles.lilac}`}>
             <div className={styles.tileHead}>
-              <Icon name="swap" />
-              <span className="tag" style={{ background: "var(--zd-gold)", color: "var(--zd-ink)" }}>
-                Future concept
+              <Icon name="later" />
+              <span className="tag" style={{ background: "var(--zd-gold)", color: "#121214" }}>
+                Later phase
               </span>
             </div>
-            <h3>Partner swaps</h3>
-            <p>
-              Later, customers may be able to use rewards between participating local shops. It is not part of the
-              first version.
-            </p>
-            <div className={styles.swap} aria-hidden="true">
-              <span className={`${styles.mini} ${styles.miniPurple}`}>Village Greens</span>
-              <span className={styles.swapChip}>
-                <Icon name="swap" bare />
-              </span>
-              <span className={`${styles.mini} ${styles.miniPlum}`}>Sunrise Bakery</span>
-            </div>
+            <h3>Coming after the first version</h3>
+            <p>We&rsquo;re building the essentials first. These are planned, not promised for launch.</p>
+            <ul className={styles.later}>
+              <li>
+                <b>Reports</b>
+                <span>Who came back, savings used, what the shop owes</span>
+              </li>
+              <li>
+                <b>Messages</b>
+                <span>Up to two offers a month through your WhatsApp</span>
+              </li>
+              <li>
+                <b>Partner swaps</b>
+                <span>Using rewards between local shops</span>
+              </li>
+            </ul>
           </article>
         </div>
       </div>
@@ -96,9 +91,9 @@ export default function Features() {
   );
 }
 
-type IconName = "people" | "sliders" | "phone" | "swap";
+type IconName = "people" | "serve" | "phone" | "later";
 
-function Icon({ name, bare = false }: { name: IconName; bare?: boolean }) {
+function Icon({ name }: { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
     people: (
       <>
@@ -108,11 +103,10 @@ function Icon({ name, bare = false }: { name: IconName; bare?: boolean }) {
         <path d="M17.5 14c2 .3 3.2 1.8 3.5 4" />
       </>
     ),
-    sliders: (
+    serve: (
       <>
-        <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-        <circle cx="15" cy="7" r="2" />
-        <circle cx="9" cy="17" r="2" />
+        <path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+        <path d="M8 12h8" />
       </>
     ),
     phone: (
@@ -122,17 +116,18 @@ function Icon({ name, bare = false }: { name: IconName; bare?: boolean }) {
         <path d="M10.5 18.5h3" />
       </>
     ),
-    swap: (
+    later: (
       <>
-        <path d="M4 8h14M14 4l4 4-4 4" />
-        <path d="M20 16H6M10 12l-4 4 4 4" />
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
       </>
     ),
   };
-  const svg = (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      {paths[name]}
-    </svg>
+  return (
+    <span className={styles.icon}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {paths[name]}
+      </svg>
+    </span>
   );
-  return bare ? svg : <span className={styles.icon}>{svg}</span>;
 }

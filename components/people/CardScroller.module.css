@@ -1,0 +1,179 @@
+/* Tall section; its inner panel sticks to the viewport while the scroll drives the card. */
+.section {
+  position: relative;
+  height: 420vh;
+  background: var(--zd-white);
+  color: var(--zd-ink);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.h2 {
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--zd-purple);
+}
+
+.light {
+  font-weight: 300;
+  color: var(--zd-ink);
+}
+
+.steps {
+  display: grid;
+  gap: clamp(0.5rem, 2vh, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--zd-line-light);
+  opacity: 0.38;
+  transition:
+    opacity 300ms var(--zd-ease-out),
+    border-color 300ms ease;
+}
+
+.steps li.active {
+  opacity: 1;
+  border-left-color: var(--zd-purple);
+}
+
+.steps h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.steps p {
+  max-width: 28rem;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--zd-muted-light);
+}
+
+/* Floating Cards: one hero card, the rest fan out from behind it */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(70vh, 34rem);
+}
+
+.main,
+.other {
+  grid-area: 1 / 1;
+  width: min(15rem, 46%);
+  will-change: transform;
+}
+
+.other {
+  filter: drop-shadow(0 20px 26px rgb(46 24 80 / 0.18));
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  perspective: 1100px;
+}
+
+.flipper {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.front,
+.back {
+  backface-visibility: hidden;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.voucher,
+.toast {
+  position: absolute;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 14px 26px -14px rgb(21 11 34 / 0.55);
+  pointer-events: none;
+}
+
+.voucher {
+  right: -34%;
+  top: -7%;
+  background: var(--zd-gold);
+  color: #121214;
+}
+
+.toast {
+  left: -52%;
+  top: 30%;
+  background: var(--zd-ink);
+  color: var(--zd-white);
+}
+
+@media (max-width: 900px) {
+  .section {
+    height: 460vh;
+  }
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-content: center;
+  }
+  .stage {
+    order: -1;
+    height: 44svh;
+  }
+  .main,
+  .other {
+    width: min(10.5rem, 40%);
+  }
+  .h2 {
+    display: none;
+  }
+  /* Only the current step shows on a phone */
+  .steps li {
+    display: none;
+    border-left: 0;
+    padding-left: 0;
+  }
+  .steps li.active {
+    display: block;
+  }
+  .voucher {
+    right: -48%;
+  }
+  .toast {
+    left: -62%;
+  }
+}

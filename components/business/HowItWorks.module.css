@@ -5,21 +5,9 @@
   padding: clamp(4rem, 9vw, 7.5rem) 0;
 }
 
-.head {
+.title {
   max-width: 40rem;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.kicker {
-  margin-bottom: 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--zd-gold);
-}
-
-.title {
   font-size: clamp(2rem, 4.4vw, 3.4rem);
   font-weight: 800;
   line-height: 1.02;
@@ -41,7 +29,7 @@
 }
 
 .step h3 {
-  margin: 0.4rem 0 0.6rem;
+  margin: 0 0 0.6rem;
   font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -52,17 +40,6 @@
   line-height: 1.55;
   color: var(--zd-muted-dark);
   max-width: 22rem;
-}
-
-.num {
-  display: block;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--zd-line-dark);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--zd-gold);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Each step's picture sits on the same-height stage so the row lines up. */
@@ -80,34 +57,13 @@
 /* 01: setup form */
 .form {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
   width: 78%;
   padding: 1.1rem;
   border-radius: 1rem;
   background: var(--zd-white);
   color: var(--zd-ink);
   box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.8);
-}
-
-.formLabel {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--zd-muted-light);
-}
-
-.formInput {
-  margin-bottom: 0.45rem;
-  padding: 0.55rem 0.75rem;
-  border: 1.5px solid var(--zd-line-light);
-  border-radius: 0.6rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.formInput i {
-  font-style: normal;
-  font-weight: 600;
-  color: var(--zd-muted-light);
 }
 
 /* 02: counter stand */
@@ -142,60 +98,109 @@
   color: var(--zd-ink);
 }
 
-/* 03: stamp card */
-.stampCard {
+/* 03: sale screen (Serve: plain white, big buttons, black charge panel) */
+.sale {
   display: grid;
-  gap: 0.35rem;
-  width: 78%;
-  aspect-ratio: 1.6 / 1;
-  padding: 1.1rem 1.2rem;
+  gap: 0.5rem;
+  width: 84%;
+  padding: 0.8rem;
   border-radius: 1rem;
-  background: var(--zd-purple);
-  transform: rotate(-3deg);
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.8);
 }
 
-.scName {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.strip {
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--zd-lilac-soft);
+  color: var(--zd-muted-light);
 }
 
-.scCount {
-  font-size: 0.82rem;
-  font-weight: 600;
-  opacity: 0.85;
-}
-
-.scDots {
-  display: flex;
-  gap: 0.35rem;
-  align-self: end;
-}
-
-.scDots i {
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--zd-white);
-  opacity: 0.6;
-}
-
-.scDots .on {
-  background: var(--zd-white);
-  opacity: 1;
-}
-
-.plus {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: var(--zd-gold);
+.strip b {
   color: var(--zd-ink);
-  font-size: 0.78rem;
+  margin-right: 0.3rem;
+}
+
+.use {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.2rem 0.2rem 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.pair i {
+  display: grid;
+  place-items: center;
+  min-height: 2.1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--zd-line-light);
+  font-style: normal;
+}
+
+.pair .pairOn {
+  background: var(--zd-purple);
+  color: var(--zd-white);
+  box-shadow: none;
+}
+
+.charge {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.7rem;
+  background: #121214;
+  color: var(--zd-white);
+  font-size: 0.85rem;
+}
+
+/* 01: programme pick */
+.formRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--zd-lilac-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.formRow i {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--zd-muted-light);
+}
+
+.formOn {
+  background: var(--zd-white);
+  box-shadow: inset 0 0 0 2px var(--zd-purple);
+}
+
+.publish {
+  margin-top: 0.3rem;
+  padding: 0.55rem;
+  border-radius: 999px;
+  background: var(--zd-purple);
+  color: var(--zd-white);
+  text-align: center;
+  font-size: 0.85rem;
   font-weight: 800;
+}
+
+.stand small {
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
 }
 
 @media (max-width: 900px) {

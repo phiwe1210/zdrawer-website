@@ -42,7 +42,9 @@ Later layers (not built yet): the wallet app (`../App/`, the v1 card scanner), S
 |---|---|---|---|
 | **v1** | 25 Nov 2026 | `/business` merchant landing page (live programme preview, features grid, how it works, Talk to us + footer) in the approved purple/white/gold direction, plus the step-1 people hero | Local commit tagged `v1`. Not pushed or deployed |
 
-To go back to this version later: `git checkout v1` (and `git checkout master` to return).
+| **v2** | 25 Nov 2026 | Web Slice 01: For people (Three.js drawer hero, scroll-driven card story) + For businesses (full-bleed hero, four-programme preview), shared `ZdCard`, black nav. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v01/NOTES.md` | Local commit tagged `v2`. Not pushed or deployed |
+
+To go back to a version later: `git checkout v1` or `git checkout v2` (and `git checkout master` to return).
 
 ## Build steps
 Reordered 19 Nov after Phiwe set the scope: **everything is digital (digital cards), and phase 1 is for small businesses to run a rewards programme and keep track of customer information.** So the business page comes first.

@@ -1,38 +1,43 @@
 import Link from "next/link";
 import Drawer from "@/components/brand/Drawer";
-import RewardCard from "@/components/brand/RewardCard";
+import ZdCard from "@/components/brand/ZdCard";
+import Drawer3D from "./Drawer3D";
 import styles from "./Hero.module.css";
 
-// Section 1 of the "for people" page: headline left, drawer full of cards right.
+// "/" section 1 (For people reference): dark opening, strong headline, the drawer of portrait cards.
+// The 3D drawer opens on hover (tap on phones) and the cards rise out: the page's one authored moment.
 export default function Hero() {
   return (
     <section className={styles.hero}>
       <div className={`container ${styles.inner}`}>
-        <div className={styles.copy}>
+        <div className={styles.copy} data-enter>
           <h1 className={styles.title}>
-            Keep your rewards <span className={styles.accent}>together.</span>
+            <span className={styles.light}>Keep your rewards</span> <span className={styles.accent}>together.</span>
           </h1>
           <p className={styles.lead}>
-            A rewards wallet for everyday South Africans, with more ways for small businesses to reward their
-            customers.
+            One digital card for every local shop you love. Join with your phone number and see your savings in
+            rands. They never expire.
           </p>
-          <Link href="#how-it-works" className={styles.button}>
-            Explore the wallet <Arrow />
-          </Link>
+          <div className={styles.actions}>
+            <Link href="#how-it-works" className="btn btnGold">
+              See how it works <Arrow />
+            </Link>
+            <Link href="/business" className={`btn btnGhost ${styles.ghost}`}>
+              For businesses
+            </Link>
+          </div>
         </div>
 
         <div className={styles.art}>
-          <Drawer>
-            <RewardCard name={"Village\nGreens"} tone="violet" icon="leaf" className={`${styles.card} ${styles.c1}`} />
-            <RewardCard name={"The\nCorner Café"} tone="lilac" icon="cup" className={`${styles.card} ${styles.c2}`} />
-            <RewardCard
-              name={"Neighbourhood\nBakery"}
-              tone="plum"
-              icon="bread"
-              code="NBK · 2847"
-              className={`${styles.card} ${styles.c3}`}
-            />
-          </Drawer>
+          <Drawer3D
+            fallback={
+              <Drawer className={styles.drawer}>
+                <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="gold" className={`${styles.card} ${styles.c1}`} />
+                <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 5, of: 9 }} tone="plum" className={`${styles.card} ${styles.c2}`} />
+                <ZdCard shop="Corner Store (test)" saved="R12.50" sheen className={`${styles.card} ${styles.c3}`} />
+              </Drawer>
+            }
+          />
         </div>
       </div>
     </section>

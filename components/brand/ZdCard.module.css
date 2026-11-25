@@ -1,0 +1,203 @@
+/* Portrait card, about 220 × 340 on a phone. Every size inside is a share of the card's width (cqw),
+   so the same card works as a small stack item or a large hero object. */
+.card {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.face {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.65 / 1;
+  border-radius: 11cqw;
+  padding: 10cqw 9cqw 9cqw;
+  display: flex;
+  flex-direction: column;
+  /* edge thickness + floor shadow (Tactile Trust) */
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.28) inset,
+    0 -2.2cqw 0 rgb(0 0 0 / 0.16) inset,
+    0 24px 40px -22px rgb(21 11 34 / 0.75),
+    0 8px 14px -10px rgb(21 11 34 / 0.45);
+}
+
+.purple {
+  background: var(--zd-purple);
+  color: var(--zd-white);
+}
+.plum {
+  background: var(--zd-plum);
+  color: var(--zd-white);
+}
+.gold {
+  background: var(--zd-gold);
+  color: var(--zd-ink);
+}
+.white {
+  background: var(--zd-white);
+  color: var(--zd-purple);
+}
+
+/* Periwinkle diagonal facet across the lower half */
+.facet {
+  position: absolute;
+  inset: 0;
+  background: var(--zd-periwinkle);
+  clip-path: polygon(0 100%, 0 78%, 100% 46%, 100% 100%);
+  opacity: 0.9;
+}
+.gold .facet {
+  background: #f3c47d;
+}
+.white .facet {
+  background: var(--zd-lilac-soft);
+}
+.plum .facet {
+  background: #4a2c7d;
+}
+
+/* Fine dot texture, top left */
+.dots {
+  position: absolute;
+  inset: 6cqw 30cqw 50cqw 6cqw;
+  background-image: radial-gradient(currentColor 0.55cqw, transparent 0.6cqw);
+  background-size: 4.6cqw 4.6cqw;
+  opacity: 0.14;
+  mask-image: linear-gradient(135deg, #000 20%, transparent 75%);
+}
+
+.watermark {
+  position: absolute;
+  right: 8cqw;
+  bottom: 18cqw;
+  width: 26cqw;
+  color: var(--zd-white);
+  opacity: 0.16;
+}
+.watermark rect:last-child {
+  opacity: 0;
+}
+.gold .watermark,
+.white .watermark {
+  color: var(--zd-ink);
+  opacity: 0.08;
+}
+
+/* Restrained pearlescent highlight: light catching the face, not a rainbow */
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgb(255 240 222 / 0.2) 42%,
+    rgb(220 228 255 / 0.18) 50%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 17cqw;
+  border-radius: 50%;
+  background: var(--zd-gold);
+  color: #121214;
+  font-size: 9cqw;
+  font-weight: 800;
+  box-shadow: 0 1.4cqw 3cqw rgb(0 0 0 / 0.2);
+}
+.gold .badge {
+  background: #121214;
+  color: var(--zd-gold);
+}
+
+.shop {
+  position: relative;
+  margin-top: 7cqw;
+  font-size: 9.5cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.saved {
+  position: relative;
+  margin-top: 2cqw;
+  font-size: 7cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.saved b {
+  font-size: 15cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.stamps {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.9cqw;
+  margin-top: auto;
+  margin-bottom: 6cqw;
+}
+
+.stamps i {
+  width: 6.6cqw;
+  height: 6.6cqw;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.8cqw currentColor;
+  opacity: 0.6;
+}
+
+.stamps .on {
+  background: currentColor;
+  opacity: 1;
+}
+
+.foot {
+  position: relative;
+  margin-top: auto;
+  font-size: 5.2cqw;
+  font-weight: 600;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.stamps + .foot {
+  margin-top: 0;
+}
+
+/* Back: white, a large QR (labelled demo), plain words */
+.back {
+  background: var(--zd-white);
+  color: var(--zd-ink);
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  text-align: center;
+}
+
+.qr {
+  width: 78%;
+  height: auto;
+}
+
+.demo {
+  padding: 1.5cqw 4cqw;
+  border-radius: 999px;
+  background: var(--zd-lilac-soft);
+  font-size: 4.6cqw;
+  font-weight: 700;
+  color: var(--zd-purple-deep);
+}
+
+.backText {
+  font-size: 5.4cqw;
+  font-weight: 600;
+  line-height: 1.35;
+}

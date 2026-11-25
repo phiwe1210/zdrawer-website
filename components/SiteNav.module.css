@@ -1,6 +1,11 @@
 .nav {
-  background: var(--zd-black);
-  color: var(--zd-off-white);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: 0;
+  background: #0f0918;
+  color: var(--zd-white);
+  transition: box-shadow 300ms ease;
 }
 
 .inner {
@@ -8,16 +13,30 @@
   align-items: center;
   gap: clamp(1rem, 3vw, 2.25rem);
   height: 4.25rem;
+  padding: 0;
+}
+
+/* Solid black bar (Phiwe, 25 Nov): it stays put and gains a hairline once the page scrolls */
+.floating {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 30px -20px rgb(0 0 0 / 0.8);
 }
 
 .logo {
-  font-size: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
+.mark {
+  width: 1.7rem;
+  color: var(--zd-purple-text);
+}
+
 .z {
-  color: var(--zd-yellow);
+  color: var(--zd-gold);
 }
 
 .divider {
@@ -34,29 +53,41 @@
   white-space: nowrap;
 }
 
-.links a:hover {
-  color: var(--zd-lilac);
+.links a {
+  padding: 0.5rem 0;
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover {
+    color: var(--zd-lilac);
+  }
 }
 
 .concept {
   margin-left: auto;
-  padding: 0.3rem 0.8rem;
-  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.45rem;
   background: var(--zd-lilac);
   color: var(--zd-ink);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 @media (max-width: 640px) {
-  .divider {
-    display: none;
-  }
   .links {
     gap: 0.9rem;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
   .logo {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+  }
+  .mark {
+    width: 1.35rem;
+  }
+  .how,
+  .concept,
+  .divider {
+    display: none;
   }
 }

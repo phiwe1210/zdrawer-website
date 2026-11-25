@@ -36,7 +36,7 @@ const socials = [
   },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({ audience = "business" }: { audience?: "business" | "people" }) {
   const year = 2026;
   return (
     <footer className={styles.footer}>
@@ -45,8 +45,9 @@ export default function SiteFooter() {
           Talk to <span>us.</span>
         </h2>
         <p className={styles.ctaText}>
-          Run a café, salon, spaza or bakery? We&rsquo;re looking for our first local businesses to shape Zdrawer
-          with us.
+          {audience === "people"
+            ? "Want Zdrawer at a shop you love, or have thoughts on what we're building? We'd like to hear from you."
+            : "Run a café, salon, spaza or bakery? We're looking for our first local businesses to shape Zdrawer with us."}
         </p>
         <a href={CONTACT} className="btn btnGold">
           Talk to us <Arrow />

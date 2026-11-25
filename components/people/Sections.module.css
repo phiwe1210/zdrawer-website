@@ -1,0 +1,382 @@
+/* ---------- grounds ---------- */
+.light,
+.white,
+.lilac {
+  color: var(--zd-ink);
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+.light {
+  background: var(--zd-lilac-soft);
+}
+.white {
+  background: var(--zd-white);
+}
+.lilac {
+  background: #e6dcfb;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.h2 span {
+  color: var(--zd-purple);
+}
+
+.p {
+  max-width: 30rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--zd-muted-light);
+  text-wrap: pretty;
+}
+
+.outline {
+  margin-top: 0.5rem;
+  color: var(--zd-purple);
+  box-shadow: inset 0 0 0 1.5px var(--zd-purple);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .outline:hover {
+    background: var(--zd-purple);
+    color: var(--zd-white);
+  }
+}
+
+.visual {
+  padding-block: 1rem;
+}
+
+/* ---------- plum three-step band ---------- */
+.band {
+  scroll-margin-top: 1rem;
+  background: var(--zd-plum);
+  color: var(--zd-white);
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 auto;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.steps li + li {
+  border-left: 1px solid var(--zd-line-dark);
+}
+
+.steps li:first-child {
+  padding-left: 0;
+}
+
+.steps h3 {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.steps p {
+  max-width: 20rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--zd-muted-dark);
+}
+
+.stepIcon {
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: none;
+  stroke: var(--zd-lilac);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- neighbourhood photograph ---------- */
+.photoBand {
+  position: relative;
+  overflow: hidden;
+  height: clamp(18rem, 40vw, 32rem);
+  background: var(--zd-black);
+}
+
+.photoBand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.photoToast {
+  position: absolute;
+  left: var(--zd-gutter);
+  bottom: clamp(1.25rem, 3vw, 2rem);
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: var(--zd-gold);
+  color: #121214;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 16px 30px -14px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- floating shop cards (Floating Cards reference) ---------- */
+.float {
+  position: relative;
+  aspect-ratio: 1.25 / 1;
+}
+
+.fc {
+  position: absolute;
+  width: 34%;
+  transition: translate 260ms var(--zd-ease-out);
+}
+
+.f1 {
+  left: 6%;
+  top: 4%;
+  rotate: -9deg;
+}
+
+.f2 {
+  left: 58%;
+  top: 0;
+  rotate: 8deg;
+}
+
+.f3 {
+  left: 30%;
+  top: 16%;
+  rotate: -2deg;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .float:hover .f1 {
+    translate: -6px -4px;
+  }
+  .float:hover .f2 {
+    translate: 6px -4px;
+  }
+  .float:hover .f3 {
+    translate: 0 -6px;
+  }
+}
+
+/* ---------- the deal ---------- */
+.deal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.dealHead {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.badge {
+  flex: none;
+  width: clamp(6.5rem, 12vw, 9rem);
+  height: auto;
+  animation: turn 40s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.dealBox {
+  display: grid;
+  gap: 0.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--zd-radius-panel);
+  background: var(--zd-white);
+  box-shadow: 0 30px 60px -44px rgb(46 24 80 / 0.5);
+  align-content: start;
+}
+
+.dealRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--zd-line-light);
+  font-size: 1rem;
+  color: var(--zd-muted-light);
+  font-weight: 600;
+}
+
+.dealRow b {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--zd-ink);
+  text-align: right;
+}
+
+.dealNote {
+  padding-top: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--zd-purple);
+}
+
+.never h3 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.never ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.never li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.check {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: var(--zd-purple);
+  stroke: var(--zd-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.check circle {
+  stroke: none;
+}
+
+/* ---------- future swap ---------- */
+.swap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.s1,
+.s2 {
+  width: min(38%, 12rem);
+}
+
+.s1 {
+  rotate: -6deg;
+}
+
+.s2 {
+  rotate: 5deg;
+}
+
+.swapChip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: var(--zd-gold);
+  box-shadow: 0 12px 24px -12px rgb(21 11 34 / 0.6);
+}
+
+.swapChip svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: #121214;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .split,
+  .deal {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .steps li,
+  .steps li:first-child {
+    padding: 0;
+  }
+  .steps li + li {
+    border-left: 0;
+    border-top: 1px solid var(--zd-line-dark);
+    padding-top: 2rem;
+  }
+  .float {
+    width: min(100%, 30rem);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .dealHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fc {
+    width: 40%;
+  }
+  .f2 {
+    left: 56%;
+  }
+  .f3 {
+    left: 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+}
