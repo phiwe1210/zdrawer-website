@@ -145,8 +145,8 @@ export function createDrawerScene(host: HTMLElement, cards: CardSpec[], fontFami
       const restZ = -0.95 + i * 0.2;
       g.position.set(
         centred * (0.3 + 0.25 * p),
-        0.08 + CH / 2 + 0.06 + 0.8 * p - Math.abs(centred) * 0.12 * p,
-        restZ + (0.7 - i * 0.02) * p,
+        0.08 + CH / 2 + 0.06 + 0.72 * p - Math.abs(centred) * 0.06 * p, // outer corners stay clear of the drawer front
+        restZ + (0.34 - i * 0.06) * p, // stays behind the drawer front (z ≈ 0) while rising
       );
       g.rotation.set(-0.12 + 0.1 * p, centred * -0.12 * p, -centred * (0.05 + 0.11 * p));
     }
