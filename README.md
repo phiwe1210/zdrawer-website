@@ -51,6 +51,7 @@ Later layers (not built yet): the wallet app (`../App/`, the v1 card scanner), S
 | **v8** | 25 Nov 2026 | For people hero uses Phiwe's cards-and-hand art (`public/photos/people-hero-cards-hand.jpg`). | Local commit tagged `v8` |
 | **v9** | 25 Nov 2026 | For people: "Your number" on Phiwe's plum banner photo; new lilac "Your next visit counts." banner before the footer. | Local commit tagged `v9` |
 | **v10** | 25 Nov 2026 | For people: full-resolution photos from Phiwe in the value row and café band. | Local commit tagged `v10` |
+| **v11** | 25 Nov 2026 | Version 0.11.0, `CHANGELOG.md`, first push to GitHub. | Private repo https://github.com/phiwe1210/zdrawer-website (branch `master`, tags v1–v11) |
 
 To go back to a version later: `git checkout v1` or `git checkout v2` (and `git checkout master` to return).
 
