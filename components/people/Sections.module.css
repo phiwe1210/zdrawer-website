@@ -59,76 +59,41 @@
   color: #f1e8dc;
 }
 
-/* ---------- 2. promise, purple ad style ---------- */
+/* ---------- shared: full-width banner photo behind the copy ---------- */
+.bannerArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.bannerArt img {
+  object-fit: cover;
+}
+
+/* ---------- 2. "Your number" on the plum banner (photo ground #3B0343) ---------- */
 .promise {
   position: relative;
   overflow: hidden;
-  background: #7444dc;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 40vw, 46rem);
+  background: #3b0343;
   color: var(--zd-white);
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
   isolation: isolate;
 }
 
-.blob {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.1);
-}
-
-.b1 {
-  width: 18rem;
-  height: 18rem;
-  left: -6rem;
-  bottom: -7rem;
-}
-
-.b2 {
-  width: 11rem;
-  height: 11rem;
-  right: 6%;
-  top: -4rem;
-  background: rgb(46 24 80 / 0.25);
-}
-
-.b3 {
-  width: 7rem;
-  height: 7rem;
-  left: 46%;
-  top: 18%;
-  background: rgb(255 255 255 / 0.08);
-}
-
-/* soft light streaks in our lilac and gold (restrained, no rainbow) */
-.streak {
-  position: absolute;
-  z-index: -1;
-  width: 14rem;
-  height: 3px;
-  border-radius: 3px;
-  filter: blur(2px);
-  opacity: 0.7;
-}
-
-.s1 {
-  left: 2%;
-  top: 22%;
-  rotate: -58deg;
-  background: linear-gradient(90deg, transparent, #f3d7a6, #d6c4ff, transparent);
-}
-
-.s2 {
-  right: 3%;
-  bottom: 24%;
-  rotate: -62deg;
-  background: linear-gradient(90deg, transparent, #d6c4ff, #f3d7a6, transparent);
+.promise .bannerArt img {
+  object-position: 0% 50%;
 }
 
 .promiseInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.promiseCopy {
+  grid-column: 2;
 }
 
 .promiseCopy {
@@ -216,41 +181,84 @@
   color: var(--zd-white);
 }
 
-/* two 3D cards: the QR back behind, the front in front */
-.promiseArt {
+/* ---------- 3. join banner on the lilac photo (photo ground #EBD8FC) ---------- */
+.joinBanner {
   position: relative;
-  aspect-ratio: 1 / 1;
-  width: 100%;
-  max-width: 28rem;
-  justify-self: center;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 40vw, 46rem);
+  background: #ebd8fc;
+  color: #24083e;
+  isolation: isolate;
 }
 
-.qrCard,
-.frontCard {
-  position: absolute;
-  width: 50%;
+.joinBanner .bannerArt img {
+  object-position: 100% 50%;
 }
 
-.qrCard {
-  right: 4%;
-  top: 0;
-  rotate: 8deg;
+.joinCopy {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  max-width: 30rem;
 }
 
-.frontCard {
-  left: 6%;
-  bottom: 0;
-  rotate: -7deg;
-  z-index: 2;
+.joinTitle {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--zd-purple);
 }
 
-@media (max-width: 900px) {
+.joinTitle .lightW {
+  display: block;
+  color: #24083e;
+}
+
+.joinCopy p {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #4a3a5e;
+}
+
+/* below 1150px there isn't room beside the person: copy and photo stack */
+@media (max-width: 1150px) {
+  .promise,
+  .joinBanner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .bannerArt {
+    position: relative;
+    aspect-ratio: 1.35 / 1;
+    max-height: 30rem;
+  }
+  .promise .bannerArt img {
+    object-position: 20% 50%;
+  }
+  .joinBanner .bannerArt {
+    order: 2;
+  }
+  .joinBanner .bannerArt img {
+    object-position: 88% 50%;
+  }
   .promiseInner {
     grid-template-columns: 1fr;
   }
-  .promiseArt {
-    max-width: 22rem;
+  .promiseCopy {
+    grid-column: 1;
   }
+  .joinInner {
+    padding-block: 3.5rem 1rem;
+  }
+}
+
+@media (max-width: 900px) {
   .cafe {
     align-items: end;
   }

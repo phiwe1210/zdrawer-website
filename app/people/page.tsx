@@ -3,7 +3,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PeopleHero from "@/components/people/PeopleHero";
 import Value from "@/components/people/Value";
-import { CafeBand, NumberPromise } from "@/components/people/Sections";
+import { CafeBand, JoinBanner, NumberPromise } from "@/components/people/Sections";
 
 export const metadata: Metadata = {
   title: "Zdrawer for people: keep your rewards together",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // Route "/people": hero (3D shop cards + hand) → value row → "All your rewards in one place" band
-// → café band → "Your number. Nothing else." (purple ad style).
+// → café band → "Your number. Nothing else." (plum banner) → join banner (lilac).
 export default function PeoplePage() {
   return (
     <>
@@ -21,6 +21,7 @@ export default function PeoplePage() {
         <Value />
         <CafeBand />
         <NumberPromise />
+        <JoinBanner />
       </main>
       <SiteFooter audience="people" />
     </>
