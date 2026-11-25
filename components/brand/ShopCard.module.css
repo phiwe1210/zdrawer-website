@@ -1,0 +1,104 @@
+/* Landscape card; sizes are shares of the card width (measured on the outer wrap) so it scales anywhere. */
+.wrap {
+  container-type: inline-size;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 1.6 / 1;
+  border-radius: 7cqw;
+  padding: 6cqw 7cqw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  /* edge thickness + soft floor shadow */
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 -1.6cqw 0 rgb(0 0 0 / 0.12) inset,
+    0 30px 40px -24px rgb(0 0 0 / 0.75),
+    0 10px 16px -10px rgb(0 0 0 / 0.45);
+}
+
+/* faint diagonal facet (Tactile Trust) */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 0.08);
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 30% 100%);
+  pointer-events: none;
+}
+
+.purple {
+  background: var(--zd-purple);
+  color: var(--zd-white);
+}
+
+.white {
+  background: #f1ecf7;
+  color: #2b0f4c;
+}
+
+.white::before {
+  background: rgb(114 60 214 / 0.05);
+}
+
+.gold {
+  background: var(--zd-gold);
+  color: #2b0f4c;
+}
+
+.brand {
+  position: relative;
+  font-size: 6.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+}
+
+.icon {
+  flex: none;
+  width: 17cqw;
+  height: 17cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.name {
+  max-width: 50%;
+  font-size: 10cqw;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.rewards {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  font-size: 4cqw;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.rewards::before,
+.rewards::after {
+  content: "";
+  width: 7cqw;
+  height: 0.5cqw;
+  background: currentColor;
+  opacity: 0.7;
+}

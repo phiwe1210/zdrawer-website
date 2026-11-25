@@ -1,18 +1,16 @@
-/* Violet ground matched to the Iridescent Rewards art, so the picture melts into the section. */
+/* Flat plum ground matched to the photo (#24083E) so the hand and swirl melt into the section. */
 .hero {
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 55% 75% at 76% 45%, #6a2bc8 0%, #45168f 45%, transparent 80%),
-    linear-gradient(160deg, #3a137a 0%, #1f0a40 60%, #150b22 100%);
+  background: #24083e;
   color: var(--zd-white);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 3vw, 2rem);
   align-items: center;
-  min-height: min(52rem, calc(100svh - 4.25rem));
+  min-height: min(48rem, calc(100svh - 4.25rem));
 }
 
 .copy {
@@ -41,8 +39,8 @@
 
 .lead {
   max-width: 28rem;
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  line-height: 1.55;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
   color: #e4daf7;
   text-wrap: pretty;
 }
@@ -91,19 +89,83 @@
   background: var(--zd-gold);
 }
 
-/* The art's edges fade into the violet ground */
+/* ---------- art: photo on the right, stacked shop cards over its empty left side ---------- */
 .art {
+  position: relative;
   align-self: stretch;
-  display: grid;
-  place-items: center;
+  min-height: 34rem;
 }
 
-.art img {
-  width: 100%;
-  max-width: 40rem;
-  height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 52% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 62% at 52% 50%, #000 62%, transparent 100%);
+.hand {
+  position: absolute;
+  right: calc(-1 * var(--zd-gutter));
+  bottom: 0;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.hand img {
+  object-fit: cover;
+  object-position: 100% 100%;
+}
+
+.cards {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 56%;
+  translate: 0 -50%;
+  aspect-ratio: 1 / 1.25;
+}
+
+.card {
+  position: absolute;
+  width: 88%;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.card:hover {
+  z-index: 5;
+}
+
+.k1 {
+  left: 10%;
+  top: 0;
+  rotate: -14deg;
+  z-index: 3;
+  animation-delay: -1s;
+}
+
+.k2 {
+  left: 0;
+  top: 33%;
+  rotate: 4deg;
+  z-index: 2;
+  animation-delay: -3s;
+}
+
+.k3 {
+  left: 6%;
+  top: 64%;
+  rotate: -10deg;
+  z-index: 1;
+  animation-delay: -5s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: -7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -114,7 +176,10 @@
   .copy {
     padding-bottom: 0;
   }
-  .art img {
-    max-width: 30rem;
+  .art {
+    min-height: 26rem;
+  }
+  .cards {
+    width: 58%;
   }
 }
