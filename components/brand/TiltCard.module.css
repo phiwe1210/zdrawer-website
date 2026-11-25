@@ -1,0 +1,47 @@
+.wrap {
+  perspective: 900px;
+}
+
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 30%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform 500ms var(--zd-ease-out);
+  will-change: transform;
+}
+
+/* While the pointer is on the card the tilt follows it closely; on leave it eases home. */
+.wrap:hover .tilt {
+  transition: transform 120ms linear;
+}
+
+/* Light catching the card face, following the pointer */
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 7% / 4.5%; /* matches the portrait card's corners */
+  background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 0.32), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wrap:hover .glare {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none !important;
+  }
+  .glare {
+    display: none;
+  }
+}

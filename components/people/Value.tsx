@@ -1,52 +1,93 @@
 import Image from "next/image";
 import ZdCard from "@/components/brand/ZdCard";
+import TiltCard from "@/components/brand/TiltCard";
 import cafe from "@/public/photos/people-cafe-phone.jpg";
 import woman from "@/public/photos/people-woman-phone.jpg";
+import phoneEye from "@/public/photos/people-phone-eye.jpg";
+import cheek from "@/public/photos/circle-phone-cheek.jpg";
+import sunHat from "@/public/photos/circle-sun-hat.jpg";
 import styles from "./Value.module.css";
 
-// "/people" section 2: the value for customers (Phiwe, 25 Nov): save every time you pay, earn cashback,
-// keep your rewards in one place. Photos are generated placeholders; shops and amounts are fictional.
+// "/people" value, split in two after Phiwe's target layout (reference 15, 25 Nov):
+// 1. a white row: the headline and two photos (save every time you pay · earn cashback in rands)
+// 2. a full-width purple band: a person holding up their card, "All your rewards in one place."
+//    and three fanned cards that tilt in 3D under the cursor.
+// Photos are generated placeholders; shops and amounts are fictional.
 export default function Value() {
   return (
-    <section id="value" className={styles.section} aria-labelledby="value-title">
-      <div className="container">
-        <h2 id="value-title" className={styles.title}>
-          <span className={styles.light}>More back from</span> the shops you love.
-        </h2>
+    <>
+      <section id="value" className={styles.row} aria-labelledby="value-title">
+        <div className={`container ${styles.rowInner}`}>
+          <div className={styles.lead}>
+            <h2 id="value-title" className={styles.title}>
+              <span className={styles.light}>More back from</span> the shops you love.
+            </h2>
+            {/* Circular cut-outs (Phiwe, 25 Nov: "maybe circular shapes somewhere") */}
+            <div className={styles.circles} aria-hidden="true">
+              <span className={`${styles.circle} ${styles.c1}`}>
+                <Image src={cheek} alt="" fill sizes="10rem" />
+              </span>
+              <span className={`${styles.circle} ${styles.c2}`}>
+                <Image src={sunHat} alt="" fill sizes="8rem" />
+              </span>
+              <span className={styles.ring} />
+            </div>
+          </div>
 
-        <div className={styles.grid}>
-          <article className={styles.item}>
+          <figure className={styles.photo}>
             <div className={styles.media}>
-              <Image src={cafe} alt="A customer showing his Kasi Coffee card on his phone at the counter" fill sizes="(max-width: 900px) 100vw, 33vw" />
+              <Image src={cafe} alt="A customer showing his Kasi Coffee card on his phone at the counter" fill sizes="(max-width: 900px) 100vw, 34vw" />
               <span className={`${styles.pill} ${styles.pillGold}`}>R10.00 off today</span>
             </div>
-            <h3>Save every time you pay</h3>
-            <p>Show your card or give your number at the till. Rands come off or go into your savings, every visit.</p>
-          </article>
+            <figcaption>
+              <b>Save every time you pay.</b> Show your card or give your number at the till.
+            </figcaption>
+          </figure>
 
-          <article className={styles.item}>
+          <figure className={styles.photo}>
             <div className={styles.media}>
-              <Image src={woman} alt="A smiling woman holding up her phone with R12.50 saved on her card" fill sizes="(max-width: 900px) 100vw, 33vw" />
+              <Image src={woman} alt="A smiling woman holding up her phone with R12.50 saved on her card" fill sizes="(max-width: 900px) 100vw, 34vw" />
               <span className={styles.pill}>+R5.00 cashback</span>
             </div>
-            <h3>Earn cashback in rands</h3>
-            <p>Real money back, not points. Use it from R5, and it never expires, even if you don&rsquo;t visit for a while.</p>
-          </article>
-
-          <article className={styles.item}>
-            <div className={`${styles.media} ${styles.fanGround}`} aria-hidden="true">
-              <div className={styles.fan}>
-                <ZdCard shop="Village Greens (test)" saved="R10.00" tone="white" className={`${styles.fc} ${styles.f1}`} />
-                <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="gold" className={`${styles.fc} ${styles.f2}`} />
-                <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 5, of: 9 }} tone="plum" className={`${styles.fc} ${styles.f3}`} />
-                <ZdCard shop="Corner Store (test)" saved="R12.50" sheen className={`${styles.fc} ${styles.f4}`} />
-              </div>
-            </div>
-            <h3>All your rewards in one place</h3>
-            <p>Every shop you join adds its card to your drawer. Only you see them all; a shop only sees its own.</p>
-          </article>
+            <figcaption>
+              <b>Earn cashback in rands.</b> Real money back, usable from R5. It never expires.
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className={styles.band} aria-labelledby="one-place-title">
+        <div className={styles.bandPhoto}>
+          <Image src={phoneEye} alt="A young man holding his phone up over one eye, showing his Kasi Coffee card" fill sizes="(max-width: 900px) 100vw, 36vw" />
+        </div>
+
+        <div className={`container ${styles.bandInner}`}>
+          <div className={styles.bandCopy}>
+            <h2 id="one-place-title" className={styles.bandTitle}>
+              All your rewards <span>in one place.</span>
+            </h2>
+            <p>Keep every local shop&rsquo;s card together on your phone. Only you see them all.</p>
+          </div>
+
+          <div className={styles.fan}>
+            <svg className={styles.rings} viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="150" />
+              <circle cx="200" cy="200" r="190" />
+              <path d="M300 40 q36 18 44 58" />
+              <path d="M338 90 l6 9 l4 -11" />
+            </svg>
+            <TiltCard className={`${styles.fc} ${styles.f1}`}>
+              <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 4, of: 9 }} tone="white" />
+            </TiltCard>
+            <TiltCard className={`${styles.fc} ${styles.f2}`}>
+              <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="plum" sheen />
+            </TiltCard>
+            <TiltCard className={`${styles.fc} ${styles.f3}`}>
+              <ZdCard shop="Corner Store (test)" saved="R12.50" tone="gold" />
+            </TiltCard>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

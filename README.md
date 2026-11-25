@@ -45,6 +45,7 @@ Later layers (not built yet): the wallet app (`../App/`, the v1 card scanner), S
 | **v2** | 25 Nov 2026 | Web Slice 01: For people (Three.js drawer hero, scroll-driven card story) + For businesses (full-bleed hero, four-programme preview), shared `ZdCard`, black nav. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v01/NOTES.md` | Local commit tagged `v2`. Not pushed or deployed |
 | **v3** | 25 Nov 2026 | Home page added (`/`), For people moved to `/people`, nav Home / For people / For businesses, business serve-a-customer scroll, rebuilt people sections, compact footer. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v02/NOTES.md` | Local commit tagged `v3` |
 | **v4** | 25 Nov 2026 | 3D drawer hero on Home + About section; For people gets the Iridescent hero and a value section. Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v03/NOTES.md` | Local commit tagged `v4` |
+| **v5** | 25 Nov 2026 | For people value section: photo row with circular cut-outs, purple band with 3D tilt cards (`components/brand/TiltCard.tsx`). Notes: `../Visuals/Design Sessions/2026-11-25 Web Slice 01 v04/NOTES.md` | Local commit tagged `v5` |
 
 To go back to a version later: `git checkout v1` or `git checkout v2` (and `git checkout master` to return).
 
