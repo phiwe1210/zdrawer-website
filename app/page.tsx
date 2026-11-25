@@ -1,12 +1,12 @@
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import HomeHero from "@/components/home/HomeHero";
-import Difference from "@/components/home/Difference";
+import About from "@/components/home/About";
 import SwapHands from "@/components/home/SwapHands";
 import CardScroller from "@/components/people/CardScroller";
 
-// Route "/": Home. What Zdrawer is → how it works (the approved scroll card story) → what makes it
-// different → the future swap concept.
+// Route "/": Home. 3D drawer hero → how it works (approved scroll card story) → About (what Zdrawer is)
+// → the future swap concept.
 export default function HomePage() {
   return (
     <>
@@ -14,7 +14,7 @@ export default function HomePage() {
       <main>
         <HomeHero />
         <CardScroller />
-        <Difference />
+        <About />
         <SwapHands />
       </main>
       <SiteFooter audience="people" />

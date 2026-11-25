@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import Hero from "@/components/people/Hero";
+import PeopleHero from "@/components/people/PeopleHero";
+import Value from "@/components/people/Value";
 import { Deal, PhotoBand } from "@/components/people/Sections";
 
 export const metadata: Metadata = {
   title: "Zdrawer for people: keep your rewards together",
-  description: "One digital card for every local shop you love. Join with your phone number. No app, no plastic card, no PIN, no ID number.",
+  description: "One digital card for every local shop you love. Save every time you pay, earn cashback in rands, keep it all in one place.",
 };
 
-// Route "/people": the approved 3D drawer hero, then what we keep and never do, then the neighbourhood.
+// Route "/people": Iridescent hero → value (save, cashback, one place) → the deal → the neighbourhood.
 export default function PeoplePage() {
   return (
     <>
       <SiteNav />
       <main>
-        <Hero />
+        <PeopleHero />
+        <Value />
         <Deal />
         <PhotoBand />
       </main>
