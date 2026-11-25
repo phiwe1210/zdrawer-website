@@ -22,6 +22,13 @@
   text-wrap: balance;
 }
 
+/* hand-drawn gold underline (Phiwe's mock-up) */
+.underline {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 50 2, 120 2, 197 6' fill='none' stroke='%23EDB158' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
+    left 100% / 100% 0.32em no-repeat;
+  padding-bottom: 0.18em;
+}
+
 .light {
   display: block;
   font-weight: 300;
@@ -46,7 +53,7 @@
 
 .media img {
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 40%;
   transition: scale 600ms var(--zd-ease-out);
 }
 

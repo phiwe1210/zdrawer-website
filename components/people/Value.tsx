@@ -1,15 +1,16 @@
 import Image from "next/image";
 import ZdCard from "@/components/brand/ZdCard";
 import TiltCard from "@/components/brand/TiltCard";
-import cafe from "@/public/photos/people-cafe-phone.jpg";
-import woman from "@/public/photos/people-woman-phone.jpg";
+import friends from "@/public/photos/people-friends-rewards.jpg";
+import woman from "@/public/photos/people-woman-rewards.jpg";
 import phoneEye from "@/public/photos/people-phone-eye.jpg";
 import cheek from "@/public/photos/circle-phone-cheek.jpg";
 import sunHat from "@/public/photos/circle-sun-hat.jpg";
 import styles from "./Value.module.css";
 
 // "/people" value, split in two after Phiwe's target layout (reference 15, 25 Nov):
-// 1. a white row: the headline and two photos (save every time you pay · earn cashback in rands)
+// 1. a white row: the headline (gold underline) and two photos (save every time you pay · earn cashback);
+//    photos extracted from Phiwe's mock-up (reference 18, 25 Nov)
 // 2. a full-width purple band: a person holding up their card, "All your rewards in one place."
 //    and three fanned cards that tilt in 3D under the cursor.
 // Photos are generated placeholders; shops and amounts are fictional.
@@ -20,7 +21,7 @@ export default function Value() {
         <div className={`container ${styles.rowInner}`}>
           <div className={styles.lead}>
             <h2 id="value-title" className={styles.title}>
-              <span className={styles.light}>More back from</span> the shops you love.
+              <span className={styles.light}>More back from</span> <span className={styles.underline}>the shops you love.</span>
             </h2>
             {/* Circular cut-outs (Phiwe, 25 Nov: "maybe circular shapes somewhere") */}
             <div className={styles.circles} aria-hidden="true">
@@ -36,7 +37,7 @@ export default function Value() {
 
           <figure className={styles.photo}>
             <div className={styles.media}>
-              <Image src={cafe} alt="A customer showing his Kasi Coffee card on his phone at the counter" fill sizes="(max-width: 900px) 100vw, 34vw" />
+              <Image src={friends} alt="Three friends laughing at a café while one shows his Zdrawer rewards on his phone" fill sizes="(max-width: 900px) 100vw, 34vw" />
               <span className={`${styles.pill} ${styles.pillGold}`}>R10.00 off today</span>
             </div>
             <figcaption>
@@ -46,7 +47,7 @@ export default function Value() {
 
           <figure className={styles.photo}>
             <div className={styles.media}>
-              <Image src={woman} alt="A smiling woman holding up her phone with R12.50 saved on her card" fill sizes="(max-width: 900px) 100vw, 34vw" />
+              <Image src={woman} alt="A smiling woman holding up her phone showing her Zdrawer rewards" fill sizes="(max-width: 900px) 100vw, 34vw" />
               <span className={styles.pill}>+R5.00 cashback</span>
             </div>
             <figcaption>
