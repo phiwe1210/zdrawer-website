@@ -1,17 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import ShopCard from "@/components/brand/ShopCard";
-import TiltCard from "@/components/brand/TiltCard";
-import hand from "@/public/photos/people-hand-swirl.jpg";
+import art from "@/public/photos/people-hero-cards-hand.jpg";
 import { Arrow } from "./Hero";
 import styles from "./PeopleHero.module.css";
 
-// "/people" section 1 (Phiwe's reference, 25 Nov): the hand holding the phone with the light swirl
-// (generated photo on our plum) and three shop cards stacked beside it. The cards are live HTML, so
-// they tilt in 3D under the cursor. Fictional shops.
+// "/people" section 1: Phiwe's hero art (25 Nov): three shop cards (Kasi Coffee, Corner Store, Sunrise Bakery)
+// and a hand holding a phone with Corner Store (test) on flat plum #1F0237. The copy sits on its empty left side.
 export default function PeopleHero() {
   return (
     <section className={styles.hero}>
+      <div className={styles.art}>
+        <Image
+          src={art}
+          alt="Kasi Coffee, Corner Store and Sunrise Bakery rewards cards beside a hand holding a phone showing 5 of 9 stamps and R12.50 saved"
+          priority
+          fill
+          sizes="100vw"
+        />
+      </div>
+
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy} data-enter>
           <h1 className={styles.title}>
@@ -32,29 +39,6 @@ export default function PeopleHero() {
             <li>No PIN</li>
             <li>No ID number</li>
           </ul>
-        </div>
-
-        <div className={styles.art}>
-          <div className={styles.hand}>
-            <Image
-              src={hand}
-              alt="A hand holding a phone showing a Corner Store card with 5 of 9 stamps and R12.50 saved, circled by a glowing light"
-              priority
-              fill
-              sizes="(max-width: 900px) 90vw, 50vw"
-            />
-          </div>
-          <div className={styles.cards}>
-            <TiltCard className={`${styles.card} ${styles.k1}`} max={10}>
-              <ShopCard shop="Kasi Coffee" icon="cup" tone="purple" />
-            </TiltCard>
-            <TiltCard className={`${styles.card} ${styles.k2}`} max={10}>
-              <ShopCard shop="Corner Store" icon="store" tone="white" />
-            </TiltCard>
-            <TiltCard className={`${styles.card} ${styles.k3}`} max={10}>
-              <ShopCard shop="Sunrise Bakery" icon="croissant" tone="gold" />
-            </TiltCard>
-          </div>
         </div>
       </div>
     </section>

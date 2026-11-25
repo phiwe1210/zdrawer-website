@@ -1,16 +1,32 @@
-/* Flat plum ground matched to the photo (#24083E) so the hand and swirl melt into the section. */
+/* Phiwe's hero art fills the section; its flat plum (#1F0237) is the section ground. */
 .hero {
+  position: relative;
   overflow: hidden;
-  background: #24083e;
+  display: grid;
+  align-items: center;
+  min-height: clamp(36rem, 46vw, 52rem);
+  background: #1f0237;
   color: var(--zd-white);
+  isolation: isolate;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.art img {
+  object-fit: cover;
+  object-position: 100% 50%;
 }
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1rem, 3vw, 2rem);
-  align-items: center;
-  min-height: min(48rem, calc(100svh - 4.25rem));
+}
+
+.copy {
+  max-width: 34rem;
 }
 
 .copy {
@@ -89,97 +105,24 @@
   background: var(--zd-gold);
 }
 
-/* ---------- art: photo on the right, stacked shop cards over its empty left side ---------- */
-.art {
-  position: relative;
-  align-self: stretch;
-  min-height: 34rem;
-}
-
-.hand {
-  position: absolute;
-  right: calc(-1 * var(--zd-gutter));
-  bottom: 0;
-  height: 100%;
-  aspect-ratio: 4 / 5;
-}
-
-.hand img {
-  object-fit: cover;
-  object-position: 100% 100%;
-}
-
-.cards {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 56%;
-  translate: 0 -50%;
-  aspect-ratio: 1 / 1.25;
-}
-
-.card {
-  position: absolute;
-  width: 88%;
-  animation: bob 6s ease-in-out infinite;
-}
-
-.card:hover {
-  z-index: 5;
-}
-
-.k1 {
-  left: 10%;
-  top: 0;
-  rotate: -14deg;
-  z-index: 3;
-  animation-delay: -1s;
-}
-
-.k2 {
-  left: 0;
-  top: 33%;
-  rotate: 4deg;
-  z-index: 2;
-  animation-delay: -3s;
-}
-
-.k3 {
-  left: 6%;
-  top: 64%;
-  rotate: -10deg;
-  z-index: 1;
-  animation-delay: -5s;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    margin-top: 0;
-  }
-  50% {
-    margin-top: -7px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .inner {
-    grid-template-columns: 1fr;
+@media (max-width: 1150px) {
+  /* not enough room beside the cards: copy first, the art below it */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     min-height: 0;
+  }
+  .art {
+    position: relative;
+    order: 2;
+    aspect-ratio: 1.25 / 1;
+    max-height: 34rem;
+  }
+  .art img {
+    object-position: 82% 50%;
   }
   .copy {
     padding-bottom: 0;
-  }
-  .art {
-    min-height: 26rem;
-  }
-  .cards {
-    width: 58%;
   }
 }
