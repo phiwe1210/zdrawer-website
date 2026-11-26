@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Arrow } from "@/components/people/Hero";
 import owner from "@/public/photos/owner-hero.jpg";
 import styles from "./Hero.module.css";
 
@@ -18,14 +17,6 @@ export default function BusinessHero() {
             A rewards programme for <span className={styles.accent}>your business.</span>
           </h1>
           <p className={styles.lead}>Set up digital rewards and give customers a reason to come back.</p>
-          <div className={styles.actions}>
-            <a href="#talk" className="btn btnGold">
-              Talk to us <Arrow />
-            </a>
-            <a href="#programmes" className={`btn btnGhost ${styles.ghost}`}>
-              See the programmes
-            </a>
-          </div>
         </div>
       </div>
 

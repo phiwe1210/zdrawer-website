@@ -1,7 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
 import art from "@/public/photos/people-hero-cards-hand.jpg";
-import { Arrow } from "./Hero";
 import styles from "./PeopleHero.module.css";
 
 // "/people" section 1: Phiwe's hero art (25 Nov): three shop cards (Kasi Coffee, Corner Store, Sunrise Bakery)
@@ -25,14 +23,6 @@ export default function PeopleHero() {
             <span className={styles.light}>Keep your rewards</span> <span className={styles.accent}>together.</span>
           </h1>
           <p className={styles.lead}>Earn rewards at your favourite local shops and keep them together on your phone.</p>
-          <div className={styles.actions}>
-            <Link href="/#how-it-works" className="btn btnGold">
-              See how it works <Arrow />
-            </Link>
-            <a href="#value" className={`btn btnGhost ${styles.ghost}`}>
-              What you get
-            </a>
-          </div>
           <ul className={styles.proof} aria-label="What you don't need">
             <li>No app</li>
             <li>No plastic card</li>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import PeopleHero from "@/components/people/PeopleHero";
-import Value from "@/components/people/Value";
+import Value, { OnePlaceBand } from "@/components/people/Value";
 import { CafeBand, JoinBanner, NumberPromise } from "@/components/people/Sections";
 
 export const metadata: Metadata = {
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "One digital card for every local shop you love. Save every time you pay, earn cashback in rands, keep it all in one place.",
 };
 
-// Route "/people": hero (3D shop cards + hand) → value row → "All your rewards in one place" band
-// → café band → "Your number. Nothing else." (plum banner) → join banner (lilac).
+// Route "/people": hero → value row → café band → "Your number. Nothing else." (plum banner)
+// → join banner (lilac) → "All your rewards in one place" band (moved last, Phiwe 26 Nov).
 export default function PeoplePage() {
   return (
     <>
@@ -22,6 +22,7 @@ export default function PeoplePage() {
         <CafeBand />
         <NumberPromise />
         <JoinBanner />
+        <OnePlaceBand />
       </main>
       <SiteFooter audience="people" />
     </>

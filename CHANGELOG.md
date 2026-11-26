@@ -2,6 +2,11 @@
 
 A concept website: every shop, card, person and amount on it is fictional. The photos are generated placeholders until the founder supplies real ones. Design notes for each version are in the Zdrawer project folder under `Visuals/Design Sessions/`.
 
+## v12 (0.12.0), 26 Nov 2026
+- Removed the hero buttons on all three pages and the promise tags under What is Zdrawer?.
+- Fixed: the About cards grew after moving between pages (a stylesheet order clash on the card width).
+- For people: "All your rewards in one place" moved to just before the footer.
+
 ## v11 (0.11.0), 25 Nov 2026
 - First push to GitHub (private repo `phiwe1210/zdrawer-website`).
 - Adds this changelog. Package version set to 0.11.0.

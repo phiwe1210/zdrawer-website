@@ -28,12 +28,6 @@ export default function About() {
             </div>
           </div>
 
-          <ul className={styles.promise} aria-label="Our promise">
-            <li>Savings in rands</li>
-            <li>Nothing expires</li>
-            <li>No tiers or small print</li>
-            <li>Never sold</li>
-          </ul>
         </div>
 
         <div className={styles.art} aria-hidden="true">

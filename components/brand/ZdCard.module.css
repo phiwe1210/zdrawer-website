@@ -1,8 +1,10 @@
 /* Portrait card, about 220 × 340 on a phone. Every size inside is a share of the card's width (cqw),
    so the same card works as a small stack item or a large hero object. */
 .card {
+  /* No width here: the parent's class sets it. A width rule here competed with parent classes
+     (e.g. About's 40%) and won whenever this stylesheet loaded later after a page change,
+     which made the cards grow (Phiwe's bug report, 26 Nov). */
   container-type: inline-size;
-  width: 100%;
 }
 
 .face {

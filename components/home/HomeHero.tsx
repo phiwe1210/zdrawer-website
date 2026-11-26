@@ -1,13 +1,11 @@
-import Link from "next/link";
 import Drawer from "@/components/brand/Drawer";
 import ZdCard from "@/components/brand/ZdCard";
 import Drawer3D from "@/components/people/Drawer3D";
-import { Arrow } from "@/components/people/Hero";
 import heroStyles from "@/components/people/Hero.module.css";
 import styles from "./HomeHero.module.css";
 
 // "/" section 1: the approved 3D drawer (Phiwe, 25 Nov: "this drawer with the cards to be the home page"),
-// with what Zdrawer is and a door for each side. Fictional shops.
+// with what Zdrawer is. (Door buttons removed, Phiwe 26 Nov.) Fictional shops.
 export default function HomeHero() {
   return (
     <section className={styles.hero}>
@@ -20,20 +18,6 @@ export default function HomeHero() {
             Small shops reward the customers who keep coming back. Customers keep every shop&rsquo;s card in one
             drawer on their phone.
           </p>
-          <div className={styles.paths}>
-            <Link href="/people" className={styles.path}>
-              <span className={styles.pathSmall}>I shop locally</span>
-              <span className={styles.pathBig}>
-                For people <Arrow />
-              </span>
-            </Link>
-            <Link href="/business" className={`${styles.path} ${styles.pathGold}`}>
-              <span className={styles.pathSmall}>I run a shop</span>
-              <span className={styles.pathBig}>
-                For businesses <Arrow />
-              </span>
-            </Link>
-          </div>
         </div>
 
         <div className={styles.art}>
