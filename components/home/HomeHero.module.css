@@ -1,11 +1,10 @@
 .hero {
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 60% at 72% 62%, rgb(114 60 214 / 0.55), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 15% 0%, rgb(143 140 240 / 0.14), transparent 70%),
-    var(--zd-black);
+  /* Flat dark plum; the purple glow washes were removed (unslop pass (Phiwe, 30 Nov; method: unslop by @heydamir, CC BY 4.0)). The drawer is the one visual. */
+  background: var(--zd-black);
   color: var(--zd-white);
-  padding: clamp(3rem, 7vw, 6rem) 0;
+  /* More room below than above, so the pair sits at the optical centre, not the measured one (30 Nov). */
+  padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(4rem, 8vw, 7rem);
   /* fill the first screen under the 4.25rem nav (30 Nov), so the next section doesn't peek in */
   display: grid;
   align-items: center;
@@ -14,8 +13,9 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  /* Wider art column and a tighter gap: the closed drawer was small and far from the headline (Phiwe, 30 Nov). */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
 }
 

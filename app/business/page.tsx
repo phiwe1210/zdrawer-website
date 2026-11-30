@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function BusinessPage() {
   return (
     <>
-      <SiteNav showConcept />
+      <SiteNav />
       <main>
         <BusinessHero />
         <Programmes />

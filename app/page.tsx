@@ -17,7 +17,7 @@ export default function HomePage() {
         <About />
         <CardScroller />
         <SwapHands />
-        <MerchantSignup />
+        <MerchantSignup tone="white" />
       </main>
       <SiteFooter audience="people" hideCta />
     </>

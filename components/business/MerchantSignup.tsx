@@ -14,13 +14,15 @@ export default function MerchantSignup({
   // No "first shops" wording (Phiwe, 30 Nov): "not to make it seem like we haven't gotten in touch with any shops".
   title = "Be part of the Zdrawer ecosystem.",
   lead = "Tell us about your business and we’ll get in touch.",
+  tone = "lilac",
 }: {
+  tone?: "lilac" | "white";
   eyebrow?: string;
   title?: string;
   lead?: string;
 }) {
   return (
-    <section id="talk" className={styles.section} aria-labelledby="join-title">
+    <section id="talk" className={`${styles.section} ${tone === "white" ? styles.white : ""}`} aria-labelledby="join-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{eyebrow}</p>

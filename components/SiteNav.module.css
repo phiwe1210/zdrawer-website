@@ -81,16 +81,6 @@
   }
 }
 
-.concept {
-  margin-left: auto;
-  padding: 0.35rem 0.85rem;
-  border-radius: 0.45rem;
-  background: var(--zd-lilac);
-  color: var(--zd-ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
 @media (max-width: 640px) {
   .links {
     gap: 0.9rem;
@@ -102,7 +92,6 @@
   .mark {
     width: 1.35rem;
   }
-  .concept,
   .divider {
     display: none;
   }
@@ -135,9 +124,4 @@
   .join {
     display: none;
   }
-}
-
-/* On For businesses the Concept badge sits just before it. */
-.concept + .join {
-  margin-left: 0.75rem;
 }

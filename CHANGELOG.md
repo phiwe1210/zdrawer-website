@@ -2,6 +2,11 @@
 
 A concept website: every shop, card, person and amount on it is fictional. The photos are generated images until real ones are supplied. Design notes for each version are in the Zdrawer project folder under `Visuals/Design Sessions/`.
 
+## v13.1 (0.13.1), 30 Nov 2026
+- Home polish pass (method: unslop by @heydamir, CC BY 4.0): flat hero background, still About cards, lighter How it works step titles, sentence-case "For shop owners", quiet "Future concept" label, white shop sign-up on Home (For businesses keeps lilac).
+- Home hero: wider drawer column, tighter gap and optical-centre padding.
+- Nav: "Concept" badge removed. Footer: only the WhatsApp icon shows until the other social handles exist.
+
 ## v13 (0.13.0), 30 Nov 2026
 - Type: Inter Tight for headings and Source Sans 3 for body text (replaces Manrope).
 - Copy pass across Home, For people and For businesses (decisions in `Visuals/Design Sessions/2026-11-30 Copy and Type 01/COPY PLAN.md`), including a site-wide de-AI pass and the Round 2 For people layout.

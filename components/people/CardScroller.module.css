@@ -61,7 +61,7 @@
 
 .steps h3 {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 

@@ -13,7 +13,8 @@ const LINKS = [
   { href: "/business", label: "For businesses" },
 ];
 
-export default function SiteNav({ showConcept = false }: { showConcept?: boolean }) {
+// The "Concept" badge was removed from the nav (Phiwe, 30 Nov).
+export default function SiteNav() {
   const path = usePathname();
   const [floating, setFloating] = useState(false);
 
@@ -41,7 +42,6 @@ export default function SiteNav({ showConcept = false }: { showConcept?: boolean
               </Link>
             ))}
           </nav>
-          {showConcept && <span className={styles.concept}>Concept</span>}
           {/* Home and For businesses end with the shop sign-up (id="talk"); from For people it goes to For businesses. */}
           <a href={path === "/people" ? "/business#talk" : "#talk"} className={styles.join}>
             Join as a shop

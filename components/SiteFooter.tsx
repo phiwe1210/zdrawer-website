@@ -76,7 +76,8 @@ export default function SiteFooter({
             <span className={styles.soon}>Privacy (coming soon)</span>
           </nav>
           <ul className={styles.socials}>
-            {socials.map((s) => (
+            {/* Only WhatsApp has a real link; the other handles are [TO CONFIRM], so their icons are hidden until then. */}
+            {socials.filter((s) => s.label === "Zdrawer on WhatsApp").map((s) => (
               <li key={s.label}>
                 <a
                   href={s.label === "Zdrawer on WhatsApp" ? WA_MERCHANT : "#"}

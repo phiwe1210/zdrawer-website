@@ -29,12 +29,10 @@
 }
 
 .tag {
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  background: var(--zd-gold);
-  color: #121214;
-  font-size: 0.88rem;
-  font-weight: 800;
+  /* Quiet text label instead of a gold pill above the headline (unslop pass (Phiwe, 30 Nov; method: unslop by @heydamir, CC BY 4.0)). */
+  color: #4a3a5e;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .title {
