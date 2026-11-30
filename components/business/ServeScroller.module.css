@@ -26,15 +26,15 @@
 .h2 {
   margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
   font-size: clamp(2.4rem, 5vw, 4.25rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--zd-purple);
+  letter-spacing: -0.035em;
+  color: var(--zd-ink);
 }
 
 .light {
-  font-weight: 300;
-  color: var(--zd-ink);
+  font-weight: inherit;
+  color: inherit;
 }
 
 .steps {
@@ -48,7 +48,7 @@
 .steps li {
   padding-left: 1.25rem;
   border-left: 2px solid var(--zd-line-light);
-  opacity: 0.38;
+  opacity: 0.6;
   transition:
     opacity 300ms var(--zd-ease-out),
     border-color 300ms ease;

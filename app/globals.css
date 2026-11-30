@@ -24,7 +24,10 @@
   --zd-line-dark: #3d2b57;
   --zd-line-light: #e2d9f2;
 
-  --zd-font: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type (Phiwe, 30 Nov): Source Sans 3 for body and interface text, Inter Tight for headings and display numbers.
+     Alternatives kept in Visuals/Design Sessions/2026-11-30 Copy and Type 01 (Sora + Inter, Fraunces + Inter). */
+  --zd-font: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --zd-font-display: var(--font-display), "Helvetica Neue", Arial, system-ui, sans-serif;
 
   --zd-container: 1200px;
   --zd-gutter: clamp(1rem, 4vw, 3.5rem);
@@ -69,6 +72,13 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--zd-font-display);
+  text-wrap: balance;
 }
 
 :focus-visible {

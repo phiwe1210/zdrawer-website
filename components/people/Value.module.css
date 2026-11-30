@@ -1,176 +1,198 @@
-/* ---------- 1. white row: headline + two photos ---------- */
+/* ---------- 1. two edge-to-edge photo tiles, text over the bottom (Phiwe, 30 Nov) ---------- */
 .row {
   scroll-margin-top: 4.5rem;
   background: var(--zd-white);
   color: var(--zd-ink);
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-.rowInner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1rem, 2.5vw, 2rem);
-  align-items: center;
+/* Slideshow (Phiwe, 30 Nov): a horizontal scroll-snap track. Each tile is half the screen on desktop,
+   most of the screen on a phone; see .tiles for the gaps and peek. */
+.carousel {
+  position: relative;
 }
 
-.title {
-  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-  color: var(--zd-purple);
-  text-wrap: balance;
+/* Tiles are a little smaller than the screen, with 20 px gaps of page background and a peek of the
+   next tile on the right (Phiwe, 30 Nov: "scale each image down slightly give them sharp corners so that
+   we can see the spaces inbetween"). */
+.tiles {
+  display: flex;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4vw, 3.5rem) var(--zd-gutter);
+  scroll-padding-inline: var(--zd-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-/* hand-drawn gold underline (Phiwe's mock-up) */
-.underline {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 50 2, 120 2, 197 6' fill='none' stroke='%23EDB158' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
-    left 100% / 100% 0.32em no-repeat;
-  padding-bottom: 0.18em;
+.tiles::-webkit-scrollbar {
+  display: none;
 }
 
-.light {
-  display: block;
-  font-weight: 300;
-  color: var(--zd-ink);
+.tiles:focus-visible {
+  outline: 3px solid var(--zd-gold);
+  outline-offset: -3px;
 }
 
-.photo {
-  margin: 0;
-}
-
-.media {
+.tile {
+  flex: 0 0 calc((100% - var(--zd-gutter) - 1.25rem * 2) / 2.15);
+  scroll-snap-align: start;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 5 / 4;
-  border-radius: var(--zd-radius-panel);
-  background: var(--zd-lilac-soft);
-  box-shadow: 0 30px 50px -36px rgb(46 24 80 / 0.55);
-  transition:
-    transform 400ms var(--zd-ease-out),
-    box-shadow 400ms var(--zd-ease-out);
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(28rem, 74vh, 52rem);
+  border-radius: 0;
+  background: var(--zd-plum);
+  color: var(--zd-white);
 }
 
-.media img {
+.tile img {
+  z-index: -2;
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 35%;
   transition: scale 600ms var(--zd-ease-out);
 }
 
+/* Dark plum gradient under the text so white and amber stay legible on any photo. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgb(21 11 34 / 0.94) 0%,
+    rgb(21 11 34 / 0.8) 30%,
+    rgb(21 11 34 / 0.35) 55%,
+    rgb(21 11 34 / 0) 72%
+  );
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .photo:hover .media {
-    transform: translateY(-4px);
-    box-shadow: 0 40px 60px -36px rgb(46 24 80 / 0.65);
-  }
-  .photo:hover .media img {
+  .tile:hover img {
     scale: 1.03;
   }
 }
 
-.pill {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: 999px;
-  background: var(--zd-white);
-  color: var(--zd-ink);
-  font-size: 0.9rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 14px 26px -14px rgb(21 11 34 / 0.6);
-}
-
-.pillGold {
-  background: var(--zd-gold);
-  color: #121214;
-}
-
-.photo figcaption {
-  margin-top: 0.9rem;
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--zd-muted-light);
-}
-
-.photo figcaption b {
-  color: var(--zd-ink);
-  font-weight: 800;
-}
-
-/* Circular photo cut-outs under the headline */
-.lead {
+.tileText {
   display: grid;
-  gap: 1.75rem;
+  gap: 0.75rem;
+  width: 100%;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem);
 }
 
-.circles {
-  position: relative;
-  height: clamp(9rem, 14vw, 12rem);
+/* Text keeps clear of the arrow buttons and lines up with the site's content edge on wide screens. */
+.tileText {
+  padding-left: clamp(2rem, 3.5vw, 3.5rem);
 }
 
-.circle {
+.textRight .tileText {
+  justify-items: end;
+  text-align: end;
+}
+
+.textRight .tileText p {
+  max-width: 26ch;
+}
+
+.placeholderTag {
   position: absolute;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 4px solid var(--zd-white);
-  box-shadow: 0 18px 34px -18px rgb(46 24 80 / 0.6);
-  transition: transform 400ms var(--zd-ease-out);
+  top: 1rem;
+  right: 1rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(21 11 34 / 0.75);
+  color: var(--zd-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.circle img {
-  object-fit: cover;
-}
-
-.c1 {
-  left: 0;
-  top: 0;
-  width: clamp(7.5rem, 11vw, 10rem);
-  aspect-ratio: 1;
+/* Arrow buttons: 56 px circles on the photos, always visible. */
+.arrow {
+  position: absolute;
+  top: 50%;
   z-index: 2;
-}
-
-.c2 {
-  left: clamp(5.5rem, 8.5vw, 7.75rem);
-  top: 28%;
-  width: clamp(6rem, 8.5vw, 7.75rem);
-  aspect-ratio: 1;
-}
-
-.ring {
-  position: absolute;
-  left: clamp(-0.75rem, -1vw, -0.5rem);
-  top: -0.75rem;
-  width: clamp(9rem, 13vw, 11.75rem);
-  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: 0 -50%;
+  border: 0;
   border-radius: 50%;
-  border: 2px dashed var(--zd-gold);
-  opacity: 0.9;
-  animation: spin 30s linear infinite;
+  background: rgb(252 255 255 / 0.92);
+  color: var(--zd-ink);
+  box-shadow: 0 10px 30px -10px rgb(21 11 34 / 0.6);
+  cursor: pointer;
+  transition:
+    transform 160ms var(--zd-ease-out),
+    background-color 200ms ease;
 }
 
-@keyframes spin {
-  to {
-    rotate: 1turn;
-  }
+.arrow svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow:active {
+  transform: scale(0.94);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lead:hover .c1 {
-    transform: translate(-3px, -3px) rotate(-3deg);
-  }
-  .lead:hover .c2 {
-    transform: translate(4px, 2px) rotate(3deg);
+  .arrow:hover {
+    background: var(--zd-white);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ring {
-    animation: none;
-  }
+.arrowPrev {
+  left: clamp(1rem, 2vw, 1.75rem);
 }
 
-/* ---------- 2. purple band: person + headline + 3D card fan ---------- */
+.arrowNext {
+  right: clamp(1rem, 2vw, 1.75rem);
+}
+
+.rule {
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--zd-gold);
+}
+
+.tileTitle {
+  max-width: 13ch;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tileText p {
+  max-width: 36ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  color: #ece4ff;
+  text-wrap: pretty;
+}
+
+.tileText .amount {
+  margin-top: 0.25rem;
+  font-family: var(--zd-font-display);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--zd-gold);
+}
+
+/* ---------- 2. purple band: person + headline + card fan ---------- */
 .band {
   position: relative;
   overflow: hidden;
@@ -211,16 +233,44 @@
 
 .bandTitle {
   font-size: clamp(2.2rem, 4.2vw, 3.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 .bandTitle span {
   display: block;
 }
 
-.bandCopy p {
+/* Call to action: the copy spans both right-hand columns now that the card fan is gone. */
+.ctaCopy {
+  grid-column: 2 / span 2;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.ctaCopy .bandTitle {
+  max-width: 14ch;
+}
+
+.ctaCopy > p {
+  max-width: 30rem;
+}
+
+.signupForm {
+  width: 100%;
+  max-width: 40rem;
+  margin-top: 0.5rem;
+}
+
+.ctaBtn {
+  min-height: 3.25rem;
+  margin-top: 0.5rem;
+  padding-inline: 1.75rem;
+  font-size: 1.05rem;
+}
+
+.bandCopy > p {
   max-width: 22rem;
   font-size: 1.15rem;
   line-height: 1.5;
@@ -234,18 +284,6 @@
   width: 100%;
   max-width: 26rem;
   justify-self: center;
-}
-
-.rings {
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  fill: none;
-  stroke: rgb(255 255 255 / 0.28);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .fc {
@@ -282,7 +320,6 @@
   animation-delay: -5s;
 }
 
-/* a gentle idle float, so the cards feel alive before you touch them */
 @keyframes bob {
   0%,
   100% {
@@ -300,17 +337,32 @@
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1000px) {
-  .rowInner {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 760px) {
+  .tile {
+    flex-basis: 86%;
+    min-height: 68vh;
   }
-  .lead {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr auto;
-    align-items: center;
+  .tileText {
+    padding: 2rem var(--zd-gutter);
   }
-  .circles {
-    width: 15rem;
+  /* On a phone the arrows sit in a row under the photos, so they never cover a face or the text. */
+  .tiles {
+    padding-bottom: 5rem;
+  }
+  .arrow {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+    width: 3rem;
+    height: 3rem;
+    background: var(--zd-purple);
+    color: var(--zd-white);
+  }
+  .arrowPrev {
+    left: var(--zd-gutter);
+  }
+  .arrowNext {
+    right: var(--zd-gutter);
   }
 }
 
@@ -329,6 +381,7 @@
     padding-top: 3.5rem;
   }
   .bandCopy,
+  .ctaCopy,
   .fan {
     grid-column: 1;
   }
@@ -336,10 +389,6 @@
     max-width: 22rem;
     aspect-ratio: 5 / 4;
     margin-bottom: -1.5rem;
-  }
-  .rings {
-    inset: -10% -4%;
-    height: 120%;
   }
   .band {
     display: flex;
@@ -350,17 +399,5 @@
   }
   .bandPhoto img {
     object-position: 30% 20%;
-  }
-}
-
-@media (max-width: 600px) {
-  .rowInner {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .lead {
-    grid-template-columns: 1fr;
   }
 }

@@ -1,15 +1,15 @@
 import Image from "next/image";
-import SampleQr from "@/components/brand/SampleQr";
 import cafeWide from "@/public/photos/people-cafe-wide.jpg";
 import bannerPlum from "@/public/photos/people-banner-plum.jpg";
-import bannerLilac from "@/public/photos/people-banner-lilac.jpg";
+import ZdCard from "@/components/brand/ZdCard";
 import styles from "./Sections.module.css";
 
 // For people sections added 25 Nov (Phiwe replaced "Your number" and "Made for the shops on your street"):
 // 1. CafeBand: full-bleed photo from Phiwe's mock-up (reference 18, regenerated without baked-in text).
-// 2. NumberPromise: "Your number. Nothing else." on Phiwe's plum banner photo (reference 22): checklist + join QR.
-// 3. JoinBanner: closing invitation on Phiwe's lilac banner photo (reference 23).
-// People are generated placeholders; shops are fictional; the QR is a labelled demo.
+// 2. NumberPromise: "From number to saving." on Phiwe's plum banner photo (reference 22): four join steps
+//    and the digital card with its QR code.
+// (The lilac photo section is now the profile section, in ProfileSection.tsx.)
+// People are generated placeholders; shops are fictional.
 
 export function CafeBand() {
   return (
@@ -17,25 +17,34 @@ export function CafeBand() {
       <Image src={cafeWide} alt="Three friends laughing at an outdoor café while one shows his rewards on his phone" fill sizes="100vw" />
       <div className={`container ${styles.cafeInner}`}>
         <h2 id="cafe-title" className={styles.cafeTitle}>
-          <span className={styles.lightW}>Your local,</span> <span className={styles.underline}>rewarded.</span>
+          Made for the shops you love.
         </h2>
         <p className={styles.cafeLead}>
           Coffee with friends, bread on the way home, airtime at the spaza. Every visit adds up.
         </p>
-        <a href="#talk" className="btn btnGold">
-          Ask your shop about Zdrawer
-        </a>
+        {/* "Ask your shop about Zdrawer" button removed (Phiwe, 30 Nov). */}
       </div>
     </section>
   );
 }
 
+// Join section rewrite (Phiwe, 30 Nov): "From number to saving." with four numbered steps; QR box and
+// "We never … ask for ID" removed ("lets not mention qr codes as of yet"; sign-up will use a one-time code).
+const JOIN_STEPS = [
+  "Give your phone number at the counter of any shop that uses Zdrawer.",
+  "Confirm it's you with the code we send to your phone.",
+  "Your card appears in your drawer, with a welcome reward if the shop offers one.",
+  "Joining another shop? Give the same number, and the card goes into the same drawer.",
+];
+
+// The part up to and including the first full stop or question mark is bold.
+function splitLead(text: string) {
+  const m = text.match(/^[^.?]*[.?]/);
+  const lead = m ? m[0] : text;
+  return { lead, rest: text.slice(lead.length).trim() };
+}
+
 export function NumberPromise() {
-  const checks = [
-    { k: "You give", v: "your phone number" },
-    { k: "You get", v: "rands off at the till" },
-    { k: "We never", v: "sell your details, track what you buy or ask for ID" },
-  ];
   return (
     <section id="deal" className={styles.promise} aria-labelledby="deal-title">
       <div className={styles.bannerArt}>
@@ -45,57 +54,36 @@ export function NumberPromise() {
       <div className={`container ${styles.promiseInner}`}>
         <div className={styles.promiseCopy}>
           <h2 id="deal-title" className={styles.promiseTitle}>
-            <span className={styles.lightW}>Your number.</span> Nothing else.
+            From number to saving.
           </h2>
-          <ul className={styles.checks}>
-            {checks.map((c) => (
-              <li key={c.k}>
-                <Check />
-                <span>
-                  <b>{c.k}</b> {c.v}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className={styles.join}>
-            <SampleQr className={styles.joinQr} />
-            <p>
-              <b>Scan at the counter to join</b>
-              No app, no card, no PIN, no ID number. Demo QR.
-            </p>
+          <div className={styles.stepsRow}>
+          <ol className={styles.checks}>
+            {JOIN_STEPS.map((step, i) => {
+              const { lead, rest } = splitLead(step);
+              return (
+                <li key={step}>
+                  <span className={styles.stepNum} aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <b>{lead}</b>
+                    {rest && ` ${rest}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+          {/* The actual digital card (Phiwe, 30 Nov: "lets have the actual digital card perhaps with a QR code
+              much like on the other page"): the card face, with its QR back in front, as in How it works. */}
+          <div className={styles.cardPair} aria-label="Example Zdrawer digital card for Kasi Coffee, with its QR code" role="img">
+            <ZdCard shop="Kasi Coffee" saved="R12.50" stamps={{ have: 5, of: 9 }} className={styles.cardFront} />
+            <ZdCard shop="Kasi Coffee" side="back" className={styles.cardBack} />
           </div>
+          </div>
+          {/* Small print ("No smartphone?…", "New phone?…") removed (Phiwe, 30 Nov). */}
         </div>
+
       </div>
     </section>
-  );
-}
-
-export function JoinBanner() {
-  return (
-    <section className={styles.joinBanner} aria-labelledby="join-title">
-      <div className={styles.bannerArt}>
-        <Image src={bannerLilac} alt="A smiling woman holding her phone with her Zdrawer stamps against her cheek" fill sizes="100vw" />
-      </div>
-      <div className={`container ${styles.joinInner}`}>
-        <div className={styles.joinCopy}>
-          <h2 id="join-title" className={styles.joinTitle}>
-            <span className={styles.lightW}>Your next visit</span> <span className={styles.underline}>counts.</span>
-          </h2>
-          <p>Join at the counter with your phone number and start saving today.</p>
-          <a href="#talk" className="btn btnPurple">
-            Ask your shop about Zdrawer
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Check() {
-  return (
-    <svg className={styles.check} viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="9" />
-      <path d="M6 10.5l2.6 2.5L14 7.5" />
-    </svg>
   );
 }

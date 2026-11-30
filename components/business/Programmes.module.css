@@ -15,14 +15,14 @@
 
 .title {
   font-size: clamp(2rem, 4.4vw, 3.4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .title span {
-  color: var(--zd-purple);
+  color: inherit;
 }
 
 .lead {

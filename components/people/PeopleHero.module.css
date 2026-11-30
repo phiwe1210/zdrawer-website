@@ -1,24 +1,29 @@
-/* Phiwe's hero art fills the section; its flat plum (#1F0237) is the section ground. */
+/* Ground = the art's own flat background (#E6E5FD), so the image edges vanish; dark plum text (Phiwe, 30 Nov). */
 .hero {
   position: relative;
   overflow: hidden;
   display: grid;
   align-items: center;
   min-height: clamp(36rem, 46vw, 52rem);
-  background: #1f0237;
-  color: var(--zd-white);
+  background: #e6e5fd;
+  color: var(--zd-ink);
   isolation: isolate;
 }
 
+/* Anchored right and bottom (the hand runs off the bottom of the image) and never wider than the
+   1899 px source, so very wide screens show more plain background instead of an upscaled photo. */
 .art {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 1899px);
   z-index: -1;
 }
 
 .art img {
   object-fit: cover;
-  object-position: 100% 50%;
+  object-position: 100% 100%;
 }
 
 .inner {
@@ -39,25 +44,25 @@
 .title {
   max-width: 9ch;
   font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.04em;
-}
-
-.light {
-  font-weight: 300;
   letter-spacing: -0.035em;
 }
 
+.light {
+  font-weight: inherit;
+  }
+
 .accent {
-  color: #d6c4ff;
+  color: inherit;
 }
 
 .lead {
-  max-width: 28rem;
+  /* narrower on mid-size screens so it stays clear of the cards */
+  max-width: min(28rem, 34vw);
   font-size: clamp(1.05rem, 1.5vw, 1.25rem);
   line-height: 1.5;
-  color: #e4daf7;
+  color: #3d2b57;
   text-wrap: pretty;
 }
 
@@ -79,32 +84,6 @@
   }
 }
 
-.proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #e4daf7;
-}
-
-.proof li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.proof li::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--zd-gold);
-}
-
 @media (max-width: 1150px) {
   /* not enough room beside the cards: copy first, the art below it */
   .hero {
@@ -116,13 +95,18 @@
   .art {
     position: relative;
     order: 2;
-    aspect-ratio: 1.25 / 1;
+    width: 100%;
+    aspect-ratio: 1.15 / 1;
     max-height: 34rem;
   }
+  /* crop to the cards and hand (43-92% of the image width) */
   .art img {
-    object-position: 82% 50%;
+    object-position: 85% 100%;
   }
   .copy {
     padding-bottom: 0;
+  }
+  .lead {
+    max-width: 28rem;
   }
 }

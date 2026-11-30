@@ -12,11 +12,11 @@ export default function HomeHero() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy} data-enter>
           <h1 className={styles.title}>
-            <span className={styles.light}>Rewards for the shops</span> <span className={styles.accent}>on your street.</span>
+            A rewards programme for your shop, ready today.
           </h1>
+          {/* Hero copy approved by Phiwe, 30 Nov: shop owners first, customers second; never "small" shops. */}
           <p className={styles.lead}>
-            Small shops reward the customers who keep coming back. Customers keep every shop&rsquo;s card in one
-            drawer on their phone.
+            Customers love being rewarded. With Zdrawer, every visit to your shop gives them a reason to come back.
           </p>
         </div>
 
@@ -24,9 +24,9 @@ export default function HomeHero() {
           <Drawer3D
             fallback={
               <Drawer className={heroStyles.drawer}>
-                <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="gold" className={`${heroStyles.card} ${heroStyles.c1}`} />
-                <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 5, of: 9 }} tone="plum" className={`${heroStyles.card} ${heroStyles.c2}`} />
-                <ZdCard shop="Corner Store (test)" saved="R12.50" sheen className={`${heroStyles.card} ${heroStyles.c3}`} />
+                <ZdCard shop="Sunrise Bakery" saved="R8.00" tone="gold" className={`${heroStyles.card} ${heroStyles.c1}`} />
+                <ZdCard shop="Kasi Coffee" stamps={{ have: 5, of: 9 }} tone="plum" className={`${heroStyles.card} ${heroStyles.c2}`} />
+                <ZdCard shop="Corner Store" saved="R12.50" sheen className={`${heroStyles.card} ${heroStyles.c3}`} />
               </Drawer>
             }
           />

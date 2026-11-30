@@ -78,7 +78,7 @@ export default function ServeScroller() {
 
           <div className={styles.device} aria-hidden="true">
             <div className={styles.bar}>
-              <b>Kasi Coffee (test)</b>
+              <b>Kasi Coffee</b>
               <span>Serve</span>
             </div>
             <div className={styles.screens}>

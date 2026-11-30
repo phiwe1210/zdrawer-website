@@ -5,13 +5,15 @@ import type { CardSpec } from "./drawerScene";
 import styles from "./Drawer3D.module.css";
 
 // Hero drawer in 3D. Hover (or tap, or the keyboard button) opens it and the cards rise out.
+// The "Hover / Tap to open your drawer" pill was removed (Phiwe, 30 Nov: "please remove that"); tap and the
+// keyboard button still open it.
 // Three.js loads only in the browser, after the page is interactive. Until the first frame draws,
 // or if WebGL is unavailable, the CSS drawer passed as `fallback` shows instead.
 const CARDS: CardSpec[] = [
-  { shop: "Sunrise Bakery (test)", tone: "gold", saved: "R8.00" },
-  { shop: "Kasi Coffee (test)", tone: "plum", stamps: [5, 9] },
-  { shop: "Corner Store (test)", tone: "purple", saved: "R12.50" },
-  { shop: "Village Greens (test)", tone: "white", saved: "R10.00" },
+  { shop: "Sunrise Bakery", tone: "gold", saved: "R8.00" },
+  { shop: "Kasi Coffee", tone: "plum", stamps: [5, 9] },
+  { shop: "Corner Store", tone: "purple", saved: "R12.50" },
+  { shop: "Village Greens", tone: "white", saved: "R10.00" },
 ];
 
 export default function Drawer3D({ fallback }: { fallback: React.ReactNode }) {
@@ -20,7 +22,6 @@ export default function Drawer3D({ fallback }: { fallback: React.ReactNode }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
-  const [touched, setTouched] = useState(false);
   const lastPointer = useRef("mouse");
 
   useEffect(() => {
@@ -77,7 +78,6 @@ export default function Drawer3D({ fallback }: { fallback: React.ReactNode }) {
       onPointerDown={(e) => (lastPointer.current = e.pointerType)}
       onClick={() => {
         if (lastPointer.current === "mouse") return; // mouse uses hover
-        setTouched(true);
         setOpen((o) => !o);
       }}
     >
@@ -90,17 +90,12 @@ export default function Drawer3D({ fallback }: { fallback: React.ReactNode }) {
         aria-pressed={open}
         onClick={(e) => {
           e.stopPropagation();
-          setTouched(true);
-          setOpen((o) => !o);
+            setOpen((o) => !o);
         }}
       >
         {open ? "Close the drawer" : "Open the drawer"}
       </button>
 
-      <p className={`${styles.hint} ${open || touched ? styles.hintOff : ""}`} aria-hidden="true">
-        <span className={styles.mouse}>Hover</span>
-        <span className={styles.touch}>Tap</span> to open your drawer
-      </p>
     </div>
   );
 }

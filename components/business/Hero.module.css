@@ -5,7 +5,7 @@
   display: grid;
   align-items: center;
   /* same 2:1 shape as the photo, so the whole picture shows */
-  min-height: clamp(34rem, 50vw, 60rem);
+  min-height: max(clamp(34rem, 50vw, 60rem), calc(100svh - 4.25rem));
   background: #1a0d2c;
   color: var(--zd-white);
   isolation: isolate;
@@ -46,14 +46,14 @@
 
 .title {
   font-size: clamp(2.7rem, 6.4vw, 5.4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.96;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .accent {
-  color: var(--zd-purple-text);
+  color: inherit;
 }
 
 .lead {

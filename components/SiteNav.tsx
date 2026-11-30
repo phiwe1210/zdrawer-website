@@ -42,6 +42,10 @@ export default function SiteNav({ showConcept = false }: { showConcept?: boolean
             ))}
           </nav>
           {showConcept && <span className={styles.concept}>Concept</span>}
+          {/* Home and For businesses end with the shop sign-up (id="talk"); from For people it goes to For businesses. */}
+          <a href={path === "/people" ? "/business#talk" : "#talk"} className={styles.join}>
+            Join as a shop
+          </a>
         </div>
       </div>
     </header>

@@ -107,3 +107,37 @@
     display: none;
   }
 }
+
+/* "Join as a shop": small amber pill at the far right, linking to the page's shop sign-up. */
+.join {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-left: auto;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--zd-gold);
+  color: #121214;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .join:hover {
+    background: #f3c172;
+  }
+}
+
+/* No room beside the three links on small phones; the sign-up still ends every page. */
+@media (max-width: 640px) {
+  .join {
+    display: none;
+  }
+}
+
+/* On For businesses the Concept badge sits just before it. */
+.concept + .join {
+  margin-left: 0.75rem;
+}

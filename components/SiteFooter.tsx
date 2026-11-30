@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Arrow } from "@/components/people/Hero";
+import { WA_MERCHANT } from "@/lib/lead";
 import styles from "./SiteFooter.module.css";
 
 // Closing call to action + footer, shared by both pages.
-// [TO CONFIRM] The contact address and social handles are placeholders until Phiwe and the founder confirm them.
-const CONTACT = "mailto:hello@zdrawer.example?subject=Rewards%20programme%20for%20my%20business";
+// Contact: Phiwe's WhatsApp number (decided 30 Nov). The email and social handles are still [TO CONFIRM].
+export const CONTACT = WA_MERCHANT;
 
 const socials = [
   {
@@ -36,10 +37,19 @@ const socials = [
   },
 ];
 
-export default function SiteFooter({ audience = "business" }: { audience?: "business" | "people" }) {
+// hideCta: the For people page ends with its own call to action band, so the footer skips its
+// "Talk to us." row there (Phiwe, 30 Nov). The footer links, socials and legal line stay.
+export default function SiteFooter({
+  audience = "business",
+  hideCta = false,
+}: {
+  audience?: "business" | "people";
+  hideCta?: boolean;
+}) {
   return (
     <footer className={styles.footer}>
       <div className="container">
+        {!hideCta && (
         <section id="talk" className={styles.cta} aria-labelledby="talk-title">
           <h2 id="talk-title" className={styles.ctaTitle}>
             <span className={styles.light}>Talk to</span> us.
@@ -53,6 +63,7 @@ export default function SiteFooter({ audience = "business" }: { audience?: "busi
             Talk to us <Arrow />
           </a>
         </section>
+        )}
 
         <div className={styles.bottom}>
           <Link href="/" className={styles.logo} aria-label="Zdrawer home">
@@ -67,7 +78,11 @@ export default function SiteFooter({ audience = "business" }: { audience?: "busi
           <ul className={styles.socials}>
             {socials.map((s) => (
               <li key={s.label}>
-                <a href="#" aria-label={s.label}>
+                <a
+                  href={s.label === "Zdrawer on WhatsApp" ? WA_MERCHANT : "#"}
+                  aria-label={s.label}
+                  {...(s.label === "Zdrawer on WhatsApp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {s.icon}
                   </svg>

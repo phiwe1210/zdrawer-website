@@ -1,0 +1,292 @@
+/* Profile section (Phiwe, 30 Nov), after profile-showcase-blend.html: an example profile card on the left,
+   the woman-with-braids photo on the right. Then "have this take up half the screen on the left side": the
+   card now fills the left half, top to bottom, and the photo the right half. */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ecebff;
+  color: var(--zd-ink);
+}
+
+.photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  z-index: -1;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+/* Left half: the card runs from a generous left margin to just past the centre line, nearly full height. */
+.inner {
+  --side: clamp(1.5rem, 4vw, 4.5rem);
+  display: grid;
+  align-items: center;
+  min-height: clamp(44rem, 54vw, 58rem);
+  padding: clamp(2.5rem, 4vw, 4rem) 0 clamp(2.5rem, 4vw, 4rem) var(--side);
+}
+
+/* ---------- example profile card ---------- */
+.panel {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: calc(50vw - var(--side) + 1.5vw);
+  max-width: 64rem;
+  min-height: 88%;
+  padding: clamp(1.75rem, 2.8vw, 3rem);
+  border-radius: 2.25rem;
+  background: var(--zd-white);
+  box-shadow: 0 26px 60px rgb(36 30 77 / 0.16);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 0.25rem 0.25rem 1.9rem;
+  border-bottom: 1px solid var(--zd-line-light);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(4rem, 5vw, 5.25rem);
+  height: clamp(4rem, 5vw, 5.25rem);
+  border-radius: 50%;
+  background: var(--zd-purple);
+  color: var(--zd-white);
+  font-family: var(--zd-font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-weight: 700;
+}
+
+.person strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--zd-font-display);
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.person span,
+.saving span {
+  color: var(--zd-muted-light);
+  font-size: clamp(0.98rem, 1.1vw, 1.15rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.saving {
+  text-align: right;
+}
+
+.saving span {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.saving strong {
+  font-family: var(--zd-font-display);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rewardsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.9rem 0.25rem 1.2rem;
+}
+
+.rewardsHead h3 {
+  font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rewardsHead span {
+  color: var(--zd-muted-light);
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+}
+
+/* The tiles take the spare height so the card fills its half. */
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 1.7vw, 1.75rem);
+  border: 1px solid var(--zd-line-light);
+  border-radius: 1.5rem;
+  background: #ecebff;
+}
+
+/* Ready to use: blue-lilac fill and an amber left edge. */
+.ready {
+  background: #ccd9ff;
+}
+
+.ready::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--zd-gold);
+}
+
+.shop {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(2.6rem, 3.2vw, 3.25rem);
+  height: clamp(2.6rem, 3.2vw, 3.25rem);
+  border-radius: 0.9rem;
+  background: var(--zd-white);
+  color: var(--zd-purple);
+  font-family: var(--zd-font-display);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  font-weight: 700;
+}
+
+.ready .mark {
+  background: var(--zd-purple);
+  color: var(--zd-white);
+}
+
+.shop strong {
+  font-family: var(--zd-font-display);
+  font-size: clamp(1.08rem, 1.35vw, 1.35rem);
+  line-height: 1.2;
+}
+
+.progress {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.progress span {
+  flex: 1;
+  max-width: 2rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: rgb(114 60 214 / 0.18);
+}
+
+.progress span.on {
+  background: var(--zd-purple);
+}
+
+/* Title and line sit at the bottom of each tile. */
+.reward p {
+  margin-top: auto;
+  color: var(--zd-muted-light);
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  line-height: 1.4;
+}
+
+.reward p strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--zd-ink);
+  font-family: var(--zd-font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 1.25rem 0 0 0.25rem;
+  color: var(--zd-muted-light);
+  font-size: clamp(0.9rem, 1vw, 1rem);
+}
+
+/* Below 1100px there's no room for two halves: the card full width first, the photo below it. */
+@media (max-width: 1100px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+  }
+  .photo {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(18rem, 55vw, 26rem);
+  }
+  .photo img {
+    object-position: 70% 20%;
+  }
+  .inner {
+    min-height: 0;
+    padding: clamp(2.5rem, 6vw, 4rem) var(--zd-gutter) 2.25rem;
+  }
+  .panel {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  .grid {
+    flex: none;
+  }
+  .reward {
+    min-height: 11rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 1.25rem;
+    border-radius: 1.75rem;
+  }
+  .head {
+    grid-template-columns: auto 1fr;
+  }
+  .saving {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--zd-line-light);
+    text-align: left;
+  }
+  .saving span {
+    margin: 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .reward {
+    min-height: 0;
+  }
+  .shop {
+    margin-bottom: 1rem;
+  }
+}

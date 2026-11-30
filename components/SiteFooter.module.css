@@ -22,8 +22,8 @@
 }
 
 .light {
-  font-weight: 300;
-  color: var(--zd-white);
+  font-weight: inherit;
+  color: inherit;
 }
 
 .ctaText {

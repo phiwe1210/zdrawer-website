@@ -1,14 +1,5 @@
 .lightW {
-  font-weight: 300;
-}
-
-/* hand-drawn gold underline (Phiwe's mock-up) */
-.underline {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 50 2, 120 2, 197 6' fill='none' stroke='%23EDB158' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")
-    left 100% / 100% 0.3em no-repeat;
-  padding-bottom: 0.2em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  font-weight: inherit;
 }
 
 /* ---------- 1. full-bleed café band ---------- */
@@ -47,16 +38,16 @@
 .cafeTitle {
   max-width: 11ch;
   font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 .cafeLead {
   max-width: 24rem;
   font-size: 1.15rem;
   line-height: 1.5;
-  color: #f1e8dc;
+  color: var(--zd-lilac-soft);
 }
 
 /* ---------- shared: full-width banner photo behind the copy ---------- */
@@ -70,7 +61,7 @@
   object-fit: cover;
 }
 
-/* ---------- 2. "Your number" on the plum banner (photo ground #3B0343) ---------- */
+/* ---------- 2. "Your number" on the plum banner ---------- */
 .promise {
   position: relative;
   overflow: hidden;
@@ -102,16 +93,51 @@
   justify-items: start;
 }
 
+/* Steps with the digital card beside them (stacked below on narrower screens). */
+.stepsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 13vw, 13rem);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: center;
+}
+
+/* Digital card: face tilted behind, QR back in front. */
+.cardPair {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.8 / 1;
+}
+
+.cardFront,
+.cardBack {
+  position: absolute;
+  width: 78%;
+  border-radius: 1rem;
+  box-shadow: 0 26px 44px -22px rgb(0 0 0 / 0.6);
+}
+
+.cardFront {
+  top: 0;
+  left: 0;
+  rotate: -8deg;
+}
+
+.cardBack {
+  right: 0;
+  bottom: 0;
+  rotate: 5deg;
+}
+
 .promiseTitle {
   font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 .promiseTitle .lightW {
   display: block;
-  color: #e4d8ff;
+  color: inherit;
 }
 
 .checks {
@@ -132,102 +158,30 @@
 }
 
 .checks b {
-  font-weight: 800;
+  font-weight: 700;
 }
 
-.check {
+/* Numbered step badge (replaces the tick icon). */
+.stepNum {
   flex: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 0.05rem;
-  fill: rgb(255 255 255 / 0.22);
-  stroke: var(--zd-white);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.check circle {
-  stroke: none;
-}
-
-.join {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.75rem 1.1rem 0.75rem 0.75rem;
-  border-radius: 1rem;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
-}
-
-.joinQr {
-  width: 3.25rem;
-  height: 3.25rem;
-  padding: 0.3rem;
-  border-radius: 0.5rem;
-  background: var(--zd-white);
-  color: #121214;
-}
-
-.join p {
   display: grid;
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: #e4d8ff;
-}
-
-.join b {
-  font-size: 0.95rem;
-  color: var(--zd-white);
-}
-
-/* ---------- 3. join banner on the lilac photo (photo ground #EBD8FC) ---------- */
-.joinBanner {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  align-items: center;
-  min-height: clamp(30rem, 40vw, 46rem);
-  background: #ebd8fc;
-  color: #24083e;
-  isolation: isolate;
-}
-
-.joinBanner .bannerArt img {
-  object-position: 100% 50%;
-}
-
-.joinCopy {
-  display: grid;
-  justify-items: start;
-  gap: 1.25rem;
-  max-width: 30rem;
-}
-
-.joinTitle {
-  margin-bottom: 0.5rem;
-  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--zd-purple);
-}
-
-.joinTitle .lightW {
-  display: block;
-  color: #24083e;
-}
-
-.joinCopy p {
-  font-size: 1.15rem;
-  line-height: 1.5;
-  color: #4a3a5e;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.05rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6);
+  font-family: var(--zd-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* below 1150px there isn't room beside the person: copy and photo stack */
-@media (max-width: 1150px) {
-  .promise,
-  .joinBanner {
+/* Below 1280px the text would run over her face: photo on top, text below. */
+@media (max-width: 1280px) {
+  .promise {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -241,20 +195,12 @@
   .promise .bannerArt img {
     object-position: 20% 50%;
   }
-  .joinBanner .bannerArt {
-    order: 2;
-  }
-  .joinBanner .bannerArt img {
-    object-position: 88% 50%;
-  }
   .promiseInner {
     grid-template-columns: 1fr;
   }
+
   .promiseCopy {
     grid-column: 1;
-  }
-  .joinInner {
-    padding-block: 3.5rem 1rem;
   }
 }
 
@@ -270,5 +216,16 @@
   }
   .cafeInner {
     padding-block: 12rem 2.75rem;
+  }
+}
+
+/* On phones the card goes under the steps. */
+@media (max-width: 700px) {
+  .stepsRow {
+    grid-template-columns: 1fr;
+  }
+  .cardPair {
+    width: min(100%, 15rem);
+    margin-top: 0.5rem;
   }
 }

@@ -32,9 +32,9 @@ export default function Hero() {
           <Drawer3D
             fallback={
               <Drawer className={styles.drawer}>
-                <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="gold" className={`${styles.card} ${styles.c1}`} />
-                <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 5, of: 9 }} tone="plum" className={`${styles.card} ${styles.c2}`} />
-                <ZdCard shop="Corner Store (test)" saved="R12.50" sheen className={`${styles.card} ${styles.c3}`} />
+                <ZdCard shop="Sunrise Bakery" saved="R8.00" tone="gold" className={`${styles.card} ${styles.c1}`} />
+                <ZdCard shop="Kasi Coffee" stamps={{ have: 5, of: 9 }} tone="plum" className={`${styles.card} ${styles.c2}`} />
+                <ZdCard shop="Corner Store" saved="R12.50" sheen className={`${styles.card} ${styles.c3}`} />
               </Drawer>
             }
           />

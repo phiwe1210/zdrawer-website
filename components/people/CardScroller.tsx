@@ -10,9 +10,9 @@ import styles from "./CardScroller.module.css";
 // Scroll position drives everything, so nothing moves on its own. All data is fictional.
 
 const STEPS = [
-  { title: "Join with your number", text: "Scan the QR at the counter and give your phone number. No app, no plastic card, no PIN, no ID number." },
-  { title: "Show your card when you pay", text: "Tap your card to show its QR, or just give your number at the till." },
-  { title: "Savings in rands", text: "See exactly what you've saved, usable from R5. Nothing expires, even if you don't visit for a while." },
+  { title: "Join with your number", text: "Give your phone number at the counter. Use a digital card." },
+  { title: "Present your card when you pay", text: "Show your card, or just give your number at the till." },
+  { title: "See what you've saved", text: "Every visit counts, and your card shows exactly what you've saved, with no points to work out." },
   { title: "Every local shop, one drawer", text: "Each shop you join adds its card. Only you see them all; a shop only sees its own." },
 ];
 
@@ -58,9 +58,9 @@ export default function CardScroller() {
   const stamps = Math.round(5 * fill);
 
   const others = [
-    { shop: "Sunrise Bakery (test)", saved: "R8.00", tone: "gold" as const, x: -1.1, r: -14 },
-    { shop: "Kasi Coffee (test)", stamps: { have: 7, of: 9 }, tone: "plum" as const, x: -0.55, r: -7 },
-    { shop: "Village Greens (test)", saved: "R10.00", tone: "white" as const, x: 0.55, r: 7 },
+    { shop: "Sunrise Bakery", saved: "R8.00", tone: "gold" as const, x: -1.1, r: -14 },
+    { shop: "Kasi Coffee", stamps: { have: 7, of: 9 }, tone: "plum" as const, x: -0.55, r: -7 },
+    { shop: "Village Greens", saved: "R10.00", tone: "white" as const, x: 0.55, r: 7 },
   ];
 
   return (
@@ -98,10 +98,10 @@ export default function CardScroller() {
             <div className={styles.main} style={{ transform: `translateY(${-4 * fan}%) scale(${1 - 0.04 * fan})` }}>
               <div className={styles.flipper} style={{ transform: `rotateY(${flip * 180}deg)` }}>
                 <div className={styles.front}>
-                  <ZdCard shop="Corner Store (test)" saved={`R${saved}`} stamps={{ have: stamps, of: 9 }} sheen />
+                  <ZdCard shop="Corner Store" saved={`R${saved}`} stamps={{ have: stamps, of: 9 }} sheen />
                 </div>
                 <div className={styles.back}>
-                  <ZdCard shop="Corner Store (test)" side="back" />
+                  <ZdCard shop="Corner Store" side="back" />
                 </div>
               </div>
               <span className={styles.voucher} style={{ opacity: 1 - smooth(0.4, 0.7, f), transform: `translateY(${smooth(0.4, 0.7, f) * -10}px) rotate(4deg)` }}>

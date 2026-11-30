@@ -1,0 +1,232 @@
+/* Lead forms. Two looks: .light (white panel, For businesses) and .dark (on the purple band, For people).
+   Inputs are 16px+ so iOS doesn't zoom, and every control is at least 48px tall. */
+.wrap {
+  --f-text: var(--zd-ink);
+  --f-muted: var(--zd-muted-light);
+  --f-field: var(--zd-white);
+  --f-border: #cfc3e6;
+  --f-focus: var(--zd-purple);
+  --f-error: #b42318;
+  --f-error-bg: #fdecea;
+  color: var(--f-text);
+}
+
+.dark {
+  --f-text: var(--zd-white);
+  --f-muted: #ece4ff;
+  --f-field: var(--zd-white);
+  --f-border: transparent;
+  --f-focus: var(--zd-gold);
+  --f-error: #ffe1dc;
+  --f-error-bg: rgb(80 10 20 / 0.45);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--f-muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--f-border);
+  border-radius: 0.8rem;
+  background: var(--f-field);
+  color: var(--zd-ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field input::placeholder {
+  color: #8a8298;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+  border-color: var(--f-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--f-focus) 35%, transparent);
+}
+
+.field [aria-invalid="true"] {
+  border-color: #d92d20;
+}
+
+.error {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--f-error);
+}
+
+.summary {
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  background: var(--f-error-bg);
+  color: var(--f-error);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.7rem;
+  align-items: start;
+}
+
+.consent input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--zd-purple);
+}
+
+.consent label {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.consent .error {
+  grid-column: 2;
+}
+
+/* Visually hidden honeypot */
+.honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Small consent notice under the button (customer form). */
+.notice {
+  max-width: 36rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--f-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.submit {
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  font-size: 1.05rem;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+
+.waIcon {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.status:empty {
+  display: none;
+}
+
+.ok,
+.fail {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ok {
+  background: color-mix(in srgb, var(--zd-purple) 10%, transparent);
+}
+
+.dark .ok {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.ok b {
+  font-size: 1.15rem;
+}
+
+.fail {
+  margin-top: 1rem;
+  background: var(--f-error-bg);
+  color: var(--f-error);
+}
+
+.ok a,
+.fail a {
+  white-space: nowrap;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.linkBtn {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .submit {
+    width: 100%;
+  }
+}

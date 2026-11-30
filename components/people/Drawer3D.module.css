@@ -51,36 +51,3 @@
   pointer-events: auto;
 }
 
-.hint {
-  position: absolute;
-  left: 50%;
-  bottom: 0.75rem;
-  translate: -50% 0;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: rgb(252 255 255 / 0.1);
-  color: var(--zd-muted-dark);
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-  backdrop-filter: blur(8px);
-  transition: opacity 300ms ease;
-  pointer-events: none;
-}
-
-.hintOff {
-  opacity: 0;
-}
-
-.touch {
-  display: none;
-}
-
-@media (hover: none) {
-  .mouse {
-    display: none;
-  }
-  .touch {
-    display: inline;
-  }
-}

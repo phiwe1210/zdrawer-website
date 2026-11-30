@@ -11,29 +11,30 @@ export default function About() {
           <h2 id="about-title" className={styles.title}>
             <span className={styles.light}>What is</span> Zdrawer?
           </h2>
+          {/* Section copy approved by Phiwe, 30 Nov: no named reward types, no "big chains", no list of shop types. */}
           <p className={styles.lead}>
-            A rewards platform for small South African shops: coffee stalls, spazas, bakeries, salons and corner
-            stores. Big chains have loyalty programmes. Now the shops on your street can have one too, without the
-            tiers, small print or data selling.
+            Zdrawer is a rewards programme for South African shops, built to be simple for you and your customers.
+            Choose the reward that suits your shop from the options customers already know and love, and start
+            rewarding your regulars today.
           </p>
 
           <div className={styles.sides}>
             <div>
               <h3>For shops</h3>
-              <p>Pick one of four programmes people already know, set the numbers and go live in about ten minutes.</p>
+              <p>A simple way to run rewards at your counter. Pick the reward, set the rules, and Zdrawer keeps track of every visit.</p>
             </div>
             <div>
               <h3>For customers</h3>
-              <p>Join with your phone number. No app, no plastic card, no PIN, no ID number. Savings show in rands.</p>
+              <p>A simple way to collect rewards from the shops you love. All your cards from different stores sit together in one drawer on your phone.</p>
             </div>
           </div>
 
         </div>
 
         <div className={styles.art} aria-hidden="true">
-          <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="gold" className={`${styles.card} ${styles.c1}`} />
-          <ZdCard shop="Village Greens (test)" saved="R10.00" tone="white" className={`${styles.card} ${styles.c2}`} />
-          <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 5, of: 9 }} sheen className={`${styles.card} ${styles.c3}`} />
+          <ZdCard shop="Sunrise Bakery" saved="R8.00" tone="gold" className={`${styles.card} ${styles.c1}`} />
+          <ZdCard shop="Village Greens" saved="R10.00" tone="white" className={`${styles.card} ${styles.c2}`} />
+          <ZdCard shop="Kasi Coffee" stamps={{ have: 5, of: 9 }} sheen className={`${styles.card} ${styles.c3}`} />
         </div>
       </div>
     </section>

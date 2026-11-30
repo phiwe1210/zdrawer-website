@@ -20,9 +20,6 @@ export default function BusinessHero() {
         </div>
       </div>
 
-      <p className={styles.saved} aria-hidden="true">
-        R12.50 saved
-      </p>
     </section>
   );
 }

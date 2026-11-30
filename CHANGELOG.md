@@ -1,6 +1,13 @@
 # Zdrawer website changelog
 
-A concept website: every shop, card, person and amount on it is fictional. The photos are generated placeholders until the founder supplies real ones. Design notes for each version are in the Zdrawer project folder under `Visuals/Design Sessions/`.
+A concept website: every shop, card, person and amount on it is fictional. The photos are generated images until real ones are supplied. Design notes for each version are in the Zdrawer project folder under `Visuals/Design Sessions/`.
+
+## v13 (0.13.0), 30 Nov 2026
+- Type: Inter Tight for headings and Source Sans 3 for body text (replaces Manrope).
+- Copy pass across Home, For people and For businesses (decisions in `Visuals/Design Sessions/2026-11-30 Copy and Type 01/COPY PLAN.md`), including a site-wide de-AI pass and the Round 2 For people layout.
+- For people: new hero art on its own background, value slideshow with four real photos, example profile card, "From number to saving." with the digital card and QR, and a "Get your Zdrawer." customer sign-up.
+- For businesses: brand-free programme picker with live card, explanations and bigger controls.
+- Lead capture: shop sign-up (Home, For businesses) and customer sign-up (For people) via `/api/lead` to a Google Sheet (setup in `docs/lead-capture/`). WhatsApp contact (placeholder number). "Join as a shop" link in the menu.
 
 ## v12 (0.12.0), 26 Nov 2026
 - Removed the hero buttons on all three pages and the promise tags under What is Zdrawer?.

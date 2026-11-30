@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import BusinessHero from "@/components/business/Hero";
 import Programmes from "@/components/business/Programmes";
 import ServeScroller from "@/components/business/ServeScroller";
+import MerchantSignup from "@/components/business/MerchantSignup";
 
 export const metadata: Metadata = {
   title: "Zdrawer for businesses: a rewards programme for your shop",
@@ -21,8 +22,9 @@ export default function BusinessPage() {
         <BusinessHero />
         <Programmes />
         <ServeScroller />
+        <MerchantSignup />
       </main>
-      <SiteFooter />
+      <SiteFooter hideCta />
     </>
   );
 }

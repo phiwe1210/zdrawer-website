@@ -37,7 +37,6 @@ export default function ZdCard({
       <div className={`${styles.card} ${className}`} style={style}>
         <div className={`${styles.face} ${styles.back}`}>
           <SampleQr className={styles.qr} />
-          <span className={styles.demo}>Demo QR · not scannable</span>
           <span className={styles.backText}>Show this when you pay · or just give your number</span>
         </div>
       </div>

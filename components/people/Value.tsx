@@ -1,96 +1,84 @@
 import Image from "next/image";
-import ZdCard from "@/components/brand/ZdCard";
-import TiltCard from "@/components/brand/TiltCard";
 import friends from "@/public/photos/people-friends-rewards.jpg";
 import woman from "@/public/photos/people-woman-rewards.jpg";
 import phoneEye from "@/public/photos/people-phone-eye.jpg";
-import cheek from "@/public/photos/circle-phone-cheek.jpg";
-import sunHat from "@/public/photos/circle-sun-hat.jpg";
+import specials from "@/public/photos/value-specials.png";
+import barista from "@/public/photos/value-barista-stamp.png";
+import ValueCarousel, { type ValueTile } from "./ValueCarousel";
+import { CustomerForm } from "@/components/lead/LeadForms";
 import styles from "./Value.module.css";
 
-// "/people" value, split in two after Phiwe's target layout (reference 15, 25 Nov):
-// 1. a white row: the headline (gold underline) and two photos (save every time you pay · earn cashback);
-//    photos extracted from Phiwe's mock-up (reference 18, 25 Nov)
-// 2. a full-width purple band: a person holding up their card, "All your rewards in one place."
-//    and three fanned cards that tilt in 3D under the cursor.
-// Photos are generated placeholders; shops and amounts are fictional.
+// "/people" value tiles (Phiwe, 30 Nov: "remove the header text on this section, and just keep whats at the
+// bottom. lets have the background images be layout like, and keep text at the bottom"): two full-bleed
+// photo tiles, text laid over the bottom of each photo on a dark gradient. Headline and circle photos removed.
+// Then (Phiwe, 30 Nov, "more like this"): edge to edge, each tile half the screen wide and near full height.
+// Then (Phiwe, 30 Nov): four tiles in a slideshow with arrows (ValueCarousel).
+// Photos are generated. Tiles 3 and 4 are Phiwe's barista and café photos (30 Nov). Amounts are fictional.
+const TILES: ValueTile[] = [
+  {
+    photo: friends,
+    alt: "Three friends laughing at a café while one shows his Zdrawer rewards on his phone",
+    title: "Save every time you pay.",
+    text: "Show your card or give your number at the till.",
+    amount: "R10.00 off today",
+  },
+  {
+    photo: woman,
+    alt: "A smiling woman holding up her phone showing her Zdrawer rewards",
+    title: "Earn cashback in rands.",
+    // "usable from R5" and "It never expires" are unconfirmed draft rules: kept for now (Phiwe, 30 Nov), decision pending.
+    text: "Real money back, usable from R5. It never expires.",
+    amount: "+R5.00 cashback",
+    textRight: true, // the phone is on the left of this photo
+  },
+  {
+    // Real photo from Phiwe (30 Nov, "also for this use the image i am giving you"): ChatGPT image, 1448 x 1086.
+    photo: barista,
+    alt: "A smiling barista in a beanie and apron leaning on the counter of a café",
+    title: "Your next one's on us.",
+    text: "Collect a stamp every visit and get a free one when your card is full.",
+    amount: "+1 stamp",
+    focus: "88% 50%", // keeps his face (about 58-86% across) in the tile on desktop and phone
+  },
+  {
+    // Refined photo from Phiwe (30 Nov, "please use the refined image"): ChatGPT image, 1448 x 1086.
+    photo: specials,
+    alt: "A woman laughing at a café counter",
+    title: "Specials just for you.",
+    text: "Member-only deals from the shops you visit most.",
+    amount: "Members' special",
+    focus: "35% 50%", // keeps her profile (about 40-59% across) in the tile on desktop and phone
+  },
+];
+
 export default function Value() {
   return (
-    <section id="value" className={styles.row} aria-labelledby="value-title">
-      <div className={`container ${styles.rowInner}`}>
-        <div className={styles.lead}>
-          <h2 id="value-title" className={styles.title}>
-            <span className={styles.light}>More back from</span> <span className={styles.underline}>the shops you love.</span>
-          </h2>
-          {/* Circular cut-outs (Phiwe, 25 Nov: "maybe circular shapes somewhere") */}
-          <div className={styles.circles} aria-hidden="true">
-            <span className={`${styles.circle} ${styles.c1}`}>
-              <Image src={cheek} alt="" fill sizes="10rem" />
-            </span>
-            <span className={`${styles.circle} ${styles.c2}`}>
-              <Image src={sunHat} alt="" fill sizes="8rem" />
-            </span>
-            <span className={styles.ring} />
-          </div>
-        </div>
-
-        <figure className={styles.photo}>
-          <div className={styles.media}>
-            <Image src={friends} alt="Three friends laughing at a café while one shows his Zdrawer rewards on his phone" fill sizes="(max-width: 900px) 100vw, 34vw" />
-            <span className={`${styles.pill} ${styles.pillGold}`}>R10.00 off today</span>
-          </div>
-          <figcaption>
-            <b>Save every time you pay.</b> Show your card or give your number at the till.
-          </figcaption>
-        </figure>
-
-        <figure className={styles.photo}>
-          <div className={styles.media}>
-            <Image src={woman} alt="A smiling woman holding up her phone showing her Zdrawer rewards" fill sizes="(max-width: 900px) 100vw, 34vw" />
-            <span className={styles.pill}>+R5.00 cashback</span>
-          </div>
-          <figcaption>
-            <b>Earn cashback in rands.</b> Real money back, usable from R5. It never expires.
-          </figcaption>
-        </figure>
-      </div>
+    <section id="value" className={styles.row} aria-label="What you get">
+      <ValueCarousel tiles={TILES} />
     </section>
   );
 }
 
-// "/people" closing band (Phiwe, 26 Nov: moved to just before the footer): a person holding up their card,
-// "All your rewards in one place." and three fanned cards that tilt in 3D under the cursor.
-export function OnePlaceBand() {
+// "/people" closing call to action: customer sign-up (Phiwe, 30 Nov: "lets have it just be interested in
+// signing up, and also saving that information to a google sheet and have how we explained it to setup a
+// profile and an account"). Saved to the Sheet tab "Customers" through /api/lead. The shop sign-up lives on
+// Home and For businesses. The footer's "Talk to us." row stays hidden on this page.
+export function CtaBand() {
   return (
-    <section className={styles.band} aria-labelledby="one-place-title">
+    <section id="talk" className={styles.band} aria-labelledby="cta-title">
       <div className={styles.bandPhoto}>
         <Image src={phoneEye} alt="A young man holding his phone up over one eye, showing his Kasi Coffee card" fill sizes="(max-width: 900px) 100vw, 36vw" />
       </div>
 
       <div className={`container ${styles.bandInner}`}>
-        <div className={styles.bandCopy}>
-          <h2 id="one-place-title" className={styles.bandTitle}>
-            All your rewards <span>in one place.</span>
+        <div className={`${styles.bandCopy} ${styles.ctaCopy}`}>
+          <h2 id="cta-title" className={styles.bandTitle}>
+            Get your Zdrawer.
           </h2>
-          <p>Keep every local shop&rsquo;s card together on your phone. Only you see them all.</p>
-        </div>
-
-        <div className={styles.fan}>
-          <svg className={styles.rings} viewBox="0 0 400 400" aria-hidden="true">
-            <circle cx="200" cy="200" r="150" />
-            <circle cx="200" cy="200" r="190" />
-            <path d="M300 40 q36 18 44 58" />
-            <path d="M338 90 l6 9 l4 -11" />
-          </svg>
-          <TiltCard className={`${styles.fc} ${styles.f1}`}>
-            <ZdCard shop="Kasi Coffee (test)" stamps={{ have: 4, of: 9 }} tone="white" />
-          </TiltCard>
-          <TiltCard className={`${styles.fc} ${styles.f2}`}>
-            <ZdCard shop="Sunrise Bakery (test)" saved="R8.00" tone="plum" sheen />
-          </TiltCard>
-          <TiltCard className={`${styles.fc} ${styles.f3}`}>
-            <ZdCard shop="Corner Store (test)" saved="R12.50" tone="gold" />
-          </TiltCard>
+          <p>Sign up now and we&rsquo;ll let you know when Zdrawer arrives at shops near you.</p>
+          <div className={styles.signupForm}>
+            <CustomerForm />
+          </div>
         </div>
       </div>
     </section>
